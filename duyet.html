@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Duyệt người học</title><meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/logo.png"><link rel="apple-touch-icon" href="img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0b1b3a;--phu:#51607a;--xanh:#0b5fff;--nen:#f2f6fd;--vien:#dfe7f4}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0 auto;max-width:720px;padding:18px 16px 60px;background:var(--nen);color:var(--ink);font:16px/1.5 "Be Vietnam Pro","Noto Sans JP",system-ui,sans-serif}
+a{color:var(--xanh);font-weight:600;display:inline-block;padding:10px 0}
+h1{font-size:28px;line-height:1.2;margin:4px 0 6px}h2{font-size:20px;margin:30px 0 12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#bao{margin:0;color:var(--phu)}#bao.loi{padding:11px 15px;border-radius:14px;background:#fff1d6;color:#5b3a00}
+section>div{display:grid;gap:10px}
+.nguoi{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px #0b1b3a14,0 8px 22px #0b1b3a0f}
+.nguoi>b{display:block;overflow-wrap:anywhere;font-size:17px}.nguoi>small{color:var(--phu);font-size:14px}
+.app{display:flex;align-items:center;gap:12px;border-top:1px solid var(--vien);margin-top:10px;padding-top:10px}
+.app span{flex:1}.app small{display:block;color:var(--phu);font-size:14px}
+button{font:inherit;font-weight:600;min-height:44px;min-width:92px;padding:0 18px;border:0;border-radius:22px;background:var(--xanh);color:#fff;cursor:pointer}
+button.phu{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #8794ac}button:disabled{opacity:.5}
+input{width:100%;min-height:50px;font:inherit;padding:0 16px;border:1.5px solid #8794ac;border-radius:16px;background:#fff;color:inherit;margin-bottom:12px}
+</style></head><body>
+<a href="index.html">‹ Trang chủ</a>
+<h1>Duyệt người học</h1><p id="bao" role="status">Đang tải…</p>
+<div id="noi" hidden>
+<section><h2 id="soCho"></h2><div id="cho"></div></section>
+<section><h2 id="soTat"></h2><input id="tim" type="search" placeholder="Tìm tên hoặc email" aria-label="Tìm tên hoặc email" autocapitalize="off"><div id="tat"></div></section>
+</div>
+<script type="module">
+const $=i=>document.getElementById(i);
+const bao=(t,loi)=>{$('bao').textContent=t;$('bao').className=loi?'loi':''};
+const tao=(the,chu,con=[])=>{const e=document.createElement(the);if(chu)e.textContent=chu;e.append(...con);return e};
+let K,ds=[];
+const CHU={mo:'Đang mở',cho:'Đang chờ duyệt',khoa:'Đang khoá',chua:'Chưa xin'};
+// Người đăng ký thẳng trong app thi công thì chưa có "xin": coi như đang xin app đó
+const tt=(d,id)=>{const t=K.trangThai(d,id);return id==='seko2'&&t==='chua'&&!d.xin?'cho':t};
+async function doi(d,id,mo,nut){
+  nut.disabled=true;
+  try{
+    await K.F.updateDoc(K.F.doc(K.db,'nguoidung',d.uid),{[K.truong(id)]:mo});
+    if(id==='seko2')d.duyet=mo;else(d.mo??={})[id]=mo;
+    ve();bao((mo?'Đã duyệt ':'Đã khoá ')+d.ten+' · '+K.APP[id].ten);
+  }catch(e){nut.disabled=false;bao(K.loi(e),true)}
+}
+function the(d,apps){
+  const ngay=d.lanCuoi?.toDate?.();
+  return Object.assign(tao('div','',[tao('b',d.ten||'(không tên)'),tao('small',ngay?'Vào gần nhất: '+ngay.toLocaleString('vi',{dateStyle:'short',timeStyle:'short'}):''),
+    ...apps.map(id=>{const t=tt(d,id),nut=tao('button',t==='mo'?'Khoá':t==='khoa'?'Mở lại':'Duyệt');
+      if(t!=='cho')nut.className='phu';nut.onclick=()=>doi(d,id,t!=='mo',nut);
+      return Object.assign(tao('div','',[tao('span',K.APP[id].ten,[tao('small',CHU[t])]),nut]),{className:'app'})})]),{className:'nguoi'});
+}
+function ve(){
+  const ids=Object.keys(K.APP),cho=ds.map(d=>[d,ids.filter(id=>tt(d,id)==='cho')]).filter(([,a])=>a.length);
+  $('soCho').textContent='Đang chờ ('+cho.length+')';
+  $('cho').replaceChildren(...cho.length?cho.map(([d,a])=>the(d,a)):[tao('p','Không có ai đang chờ.')]);
+  $('soTat').textContent='Tất cả người học ('+ds.length+')';
+  const q=$('tim').value.trim().toLowerCase();
+  $('tat').replaceChildren(...ds.filter(d=>(d.ten||'').toLowerCase().includes(q)).map(d=>the(d,ids)));
+}
+$('tim').oninput=ve;
+try{K=await import('./tai-khoan.js')}catch(e){bao('Không tải được. Hãy kiểm tra mạng rồi tải lại trang.',true)}
+if(K)K.A.onAuthStateChanged(K.auth,async u=>{
+  $('noi').hidden=true;ds=[];
+  if(!u)return bao('Hãy về trang chủ đăng nhập bằng tài khoản của bạn.',true);
+  try{
+    // shortcut: đọc hết danh sách mỗi lần mở (1 lượt đọc/người, miễn phí 50.000/ngày), trên vài nghìn người thì chia trang
+    ds=(await K.F.getDocs(K.F.collection(K.db,'nguoidung'))).docs.map(x=>({...x.data(),uid:x.id}));
+    ds.sort((a,b)=>(b.lanCuoi?.seconds||0)-(a.lanCuoi?.seconds||0));
+    ve();$('noi').hidden=false;bao('');
+  }catch(e){bao(e.code==='permission-denied'?'Trang này chỉ dành cho chủ trang.':K.loi(e),true)}
+});
+</script></body></html>

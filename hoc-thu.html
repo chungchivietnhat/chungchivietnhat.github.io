@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học thử 2級建築施工管理</title>
+<meta name="apple-mobile-web-app-title" content="2級建築施工管理">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#101317);--ink:light-dark(#121417,#eef0f3);--mute:light-dark(#5b6470,#9aa4b0);
+--line:light-dark(#d9dee5,#2c333c);--card:light-dark(#f3f5f8,#181d23);
+--ac:light-dark(#e8590c,#ff7a33);--acs:light-dark(#fff0e6,#3a2213);
+--bl:light-dark(#1c5bd9,#6b9bff);--bls:light-dark(#e8efff,#172440);
+--ok:light-dark(#127a3e,#4cc77f);--oks:light-dark(#e6f6ec,#123222);
+--ng:light-dark(#c62828,#ff6b6b);--ngs:light-dark(#fdeaea,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.jp,.q,.opt,ruby{font-family:"Noto Sans JP","Be Vietnam Pro",system-ui,sans-serif}
+rt{font-size:.58em;color:var(--mute);font-weight:400}
+main{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 120px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.08;margin:0 0 8px}
+h2{font-size:24px;line-height:1.2;margin:34px 0 10px}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:8px 0}
+a{color:var(--bl)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-left,0px));min-height:56px}
+.top b{flex:1;font-size:16px;line-height:1.25}
+.back{border:0;background:var(--card);border-radius:10px;min-width:44px;height:44px;font-size:22px;line-height:1}
+.hero{background:var(--ink);color:var(--bg);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:28px max(16px,env(safe-area-inset-left,0px)) 24px}
+.hero p{color:light-dark(#c9ced6,#3b424c);margin:0}
+.hero .bar{height:10px;border-radius:5px;background:light-dark(#2d333b,#cdd3da);margin:16px 0 6px;overflow:hidden}
+.hero .bar i{display:block;height:100%;background:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:18px}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid transparent;border-radius:16px;padding:14px;min-height:92px}
+.tile:hover{border-color:var(--ac)}
+.tile svg{flex:none;width:54px;height:54px}
+.tile b{display:block;font-size:17px;line-height:1.3}
+.tile small{display:block;color:var(--mute);font-size:14px}
+.tile .pg{font-size:13px;color:var(--ac);font-weight:600}
+.slist{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.sess{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid transparent;border-radius:16px;padding:12px 14px;min-height:78px;width:100%}
+.sess:hover{border-color:var(--ac)}
+.sess svg{flex:none;width:46px;height:46px}
+.sess b{display:block;font-size:17px;line-height:1.3}
+.sess small{display:block;color:var(--mute);font-size:14px}
+.sess .pg{font-size:13px;color:var(--ac);font-weight:600}
+.sess.locked{opacity:.55}
+.sess.locked svg{color:var(--mute)!important}
+.sess.locked .pg{color:var(--mute)}
+.pvbar{margin-top:14px;background:var(--bls);border-left:5px solid var(--bl);border-radius:12px;padding:10px 12px;font-size:14px}
+.pvbar button{margin-left:6px;border:1px solid var(--bl);background:none;border-radius:8px;padding:2px 10px;color:var(--bl)}
+.terms td.tw{font-size:17px;padding-top:12px}
+.terms rt{font-size:.62em}
+.wide{width:100%;margin-top:14px;border:2px solid var(--ac);background:var(--acs);border-radius:14px;padding:14px;font-weight:600;min-height:52px}
+.wide[disabled]{opacity:.5;cursor:default}
+.lead{font-size:17px}
+.j{font-weight:700}.kw{color:var(--bl);font-weight:700}.nm{color:var(--ac);font-weight:700;white-space:nowrap}.j ruby{color:var(--bl)}.pt{border-left:4px solid var(--bl);background:var(--bls);border-radius:0 12px 12px 0;padding:10px 12px;margin:10px 0}.pt p{margin:0}.pj{font-size:16px;line-height:1.9}.pv{margin-top:6px!important;color:var(--ink);font-size:15px;line-height:1.6;padding-top:6px;border-top:1px dashed var(--line)}.pt rt{font-size:.55em;color:var(--mute);font-weight:400}.box.trap .kw,.box.key .kw{color:inherit}
+.j i{font-style:normal;font-weight:400;color:var(--mute)}
+.box{background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0}
+.box.key{background:var(--acs);border-left:5px solid var(--ac)}
+.box.trap{background:var(--ngs);border-left:5px solid var(--ng)}
+.box.trap b:first-child,.box.key b:first-child{display:block}
+.formula{font:700 22px/1.3 "Be Vietnam Pro",sans-serif;text-align:center;margin:6px 0}
+figure{margin:14px 0;background:var(--card);border-radius:14px;padding:10px}
+figure svg{display:block;width:100%;height:auto}
+@media(max-width:480px){figure:has(>svg[viewBox^="10 0 420"]){margin-left:-16px;margin-right:-16px;padding:0;border-radius:0}figure:has(>svg[viewBox^="10 0 420"]) figcaption{padding:4px 16px 0}}
+main h2{scroll-margin-top:76px}details.toc button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 2px;font:inherit;color:var(--ac)}
+figcaption{font-size:14px;color:var(--mute);padding:4px 4px 0}
+svg text{font-family:"Be Vietnam Pro","Noto Sans JP",sans-serif;fill:var(--ink);font-size:14px}
+svg .s{font-size:12.5px;fill:var(--mute)}
+svg .b{font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:2;fill:none}
+svg .wall{fill:var(--line);stroke:var(--ink);stroke-width:1.5}
+svg .gap{fill:var(--card);stroke:none}
+svg .ac{stroke:var(--ac);fill:none;stroke-width:3}
+svg .bl{stroke:var(--bl);fill:none;stroke-width:3}
+svg .acf{fill:var(--ac)}svg .blf{fill:var(--bl)}
+svg text.acf{fill:var(--ac)}svg text.blf{fill:var(--bl)}
+svg .dash{stroke-dasharray:5 4}
+.st{font-weight:400}
+svg.giay{color-scheme:light;--ink:#1b2a41;--mute:#4a5670;--line:#fff;--card:#fff;--ac:#d7263d;--acs:rgba(215,38,61,.1);--bl:#1f5fc4;--bls:rgba(31,95,196,.16);background:#fff;background-size:13px 13px;background-image:linear-gradient(#dbe8f3 1px,transparent 1px),linear-gradient(90deg,#dbe8f3 1px,transparent 1px);border-radius:10px}
+svg.giay.bm{--ac:#1f5fc4;--acs:rgba(31,95,196,.16)}
+svg.giay text{font-weight:600}
+.tree{display:grid;gap:8px;font-size:15px}
+.tree .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px;align-items:stretch}
+.tree .n{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.tree .n.m{border-color:var(--ac)}
+.tree .n.z{border-color:var(--bl)}
+.tree .stack{display:grid;gap:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}.box.key td b:first-child{display:inline}.kt td:first-child{width:34%}img[data-zoom]{cursor:zoom-in}.lb{position:fixed;inset:0;z-index:99;background:#000e;overflow:auto;display:flex;cursor:zoom-out}.lb img{margin:auto;flex:none;width:min(1400px,230vw)}.kwbox{border:1.5px dashed light-dark(#7c3aed,#a78bfa);background:light-dark(#f5f0ff,#231a3d);border-radius:12px;padding:8px 10px;margin:10px 0}.kwbox>b{display:block;font-size:13px;color:light-dark(#6d28d9,#c4b5fd)}.kwbox .kw{margin:6px 0 0;color:var(--ink);font-weight:500}.kwbox .kw span{background:light-dark(#fff,#33275a)}.kwbox .kw ruby{color:light-dark(#6d28d9,#c4b5fd)}
+.rank{display:grid;gap:6px;margin:8px 0}
+.rank div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.rank span{height:18px;border-radius:4px;background:var(--ac)}
+.rank.w span{background:var(--bl)}
+.terms td:first-child{font-weight:700}figure.ph img{display:block;width:100%;height:auto;border-radius:10px}@media(max-width:480px){figure.net{margin-left:-16px;margin-right:-16px;padding:0;border-radius:0}figure.net img{border-radius:0}figure.net figcaption{padding:4px 16px}}.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start;margin:14px 0}.duo figure.ph.net{margin:0;padding:0}figure.ph small{color:var(--mute);font-size:11px}.voc td:first-child{width:42%}.terms:not(.voc),.terms:not(.voc) tbody{display:block;width:100%}.terms:not(.voc) tr{display:block;border-bottom:1px solid var(--line);padding:10px 2px}.terms:not(.voc) td{display:block;border:0;padding:0 4px;width:auto}.terms:not(.voc) td:first-child{color:var(--ac);margin-bottom:4px}.terms:not(.voc) td+td{line-height:1.55}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%);z-index:6}
+.cta button{display:block;width:100%;max-width:728px;margin:0 auto;border:0;border-radius:14px;background:var(--ac);color:#fff;font-weight:700;font-size:17px;min-height:56px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}
+.tag{background:var(--ink);color:var(--bg);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600}
+.cnt{color:var(--mute);font-size:14px}
+.prog{height:6px;background:var(--card);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ac)}
+.q{font-size:18px;font-weight:600;line-height:1.55;margin:10px 0 4px}
+.vi{color:var(--bl);font-size:15px;margin:2px 0 0}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;font-size:16px;line-height:1.55;min-height:56px}
+.opt .no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--line);font-weight:700}
+.opt:not([disabled]):hover{border-color:var(--ac)}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--oks)}
+.opt.right .no{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.sel{outline:3px solid #d9822b;outline-offset:-1px}
+.opt.wrong{border-color:var(--ng);background:var(--ngs)}
+.opt.wrong .no{background:var(--ng);border-color:var(--ng);color:#fff}
+.opt .vi{display:block}
+.tog{display:flex;align-items:center;gap:10px;background:none;border:2px solid var(--line);border-radius:22px;padding:6px 14px;min-height:44px;font-size:15px}
+.tog .sw{width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;flex:none}
+.tog .sw:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.tog[aria-pressed=true] .sw{background:var(--bl)}
+.tog[aria-pressed=true] .sw:after{left:19px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kw span{background:var(--bls);border-radius:8px;padding:3px 8px;font-size:14px}
+.fb{border-radius:14px;padding:14px 16px;margin:6px 0 14px}
+.fb.good{background:var(--oks);border:2px solid var(--ok)}
+.fb.bad{background:var(--ngs);border:2px solid var(--ng)}
+.fb h3{margin:0 0 4px}
+.fb ol{margin:8px 0 0;padding-left:22px}
+.fb li{margin:6px 0}
+.fb li.ans{font-weight:600}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+.row2 button{flex:1 1 160px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:600}
+.row2 button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.score{font-size:56px;font-weight:700;line-height:1;margin:18px 0 4px}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ac)"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--bl)"/></marker>
+</defs></svg>
+<div id="app"><main><h1>2級施工管理 · Chủ đề 1</h1><p>Đang tải bài học…</p></main></div>
+<script>window.SESSIONS=[{"n":1,"jp":"環境工学","vi":"Kỹ thuật môi trường: ánh nắng, nhiệt, thông gió, ánh sáng, màu sắc, âm thanh, điều hòa","icon":"sun","topics":[{"id":"shikisai","jp":"色彩","vi":"Màu sắc","icon":"color","terms":[["色相","しきそう","sắc màu (tông màu, sắc tướng)"],["明度","めいど","độ sáng màu (độ đậm nhạt)"],["彩度","さいど","độ bão hòa (độ tinh khiết màu)"],["純色","じゅんしょく","màu thuần"],["無彩色","むさいしょく","màu vô sắc"],["有彩色","ゆうさいしょく","màu hữu sắc"],["暖色","だんしょく","màu nóng"],["寒色","かんしょく","màu lạnh"],["中性色","ちゅうせいしょく","màu trung tính"],["補色","ほしょく","màu bổ túc"],["対比","たいひ","tương phản"],["同化","どうか","đồng hóa"],["膨張","ぼうちょう","nở ra"],["収縮","しゅうしゅく","co lại"],["派手","はで","sặc sỡ"],["進出色","しんしゅつしょく","màu tiến"],["後退色","こうたいしょく","màu lùi"],["面積効果","めんせきこうか","hiệu ứng diện tích"]],"theory":"\n<h2>1. Ba thuộc tính của màu (hệ Munsell)<\/h2>\n<figure><svg viewBox=\"-12 0 412 230\" role=\"img\" aria-label=\"Vòng màu Munsell và màu bổ túc\">\n<path d=\"M110.0 25.0A90 90 0 0 1 162.9 42.2L139.4 74.5A50 50 0 0 0 110.0 65.0Z\" fill=\"#e8343a\"/><text x=\"143.4\" y=\"17.3\" text-anchor=\"middle\" class=\"s\">R<\/text><path d=\"M162.9 42.2A90 90 0 0 1 195.6 87.2L157.6 99.5A50 50 0 0 0 139.4 74.5Z\" fill=\"#f07a22\"/><text x=\"197.4\" y=\"56.5\" text-anchor=\"middle\" class=\"s\">YR<\/text><path d=\"M195.6 87.2A90 90 0 0 1 195.6 142.8L157.6 130.5A50 50 0 0 0 157.6 99.5Z\" fill=\"#f2c21b\"/><text x=\"218.0\" y=\"120.0\" text-anchor=\"middle\" class=\"s\">Y<\/text><path d=\"M195.6 142.8A90 90 0 0 1 162.9 187.8L139.4 155.5A50 50 0 0 0 157.6 130.5Z\" fill=\"#9cc63a\"/><text x=\"197.4\" y=\"183.5\" text-anchor=\"middle\" class=\"s\">GY<\/text><path d=\"M162.9 187.8A90 90 0 0 1 110.0 205.0L110.0 165.0A50 50 0 0 0 139.4 155.5Z\" fill=\"#2ea84a\"/><text x=\"143.4\" y=\"222.7\" text-anchor=\"middle\" class=\"s\">G<\/text><path d=\"M110.0 205.0A90 90 0 0 1 57.1 187.8L80.6 155.5A50 50 0 0 0 110.0 165.0Z\" fill=\"#1aa39b\"/><text x=\"76.6\" y=\"222.7\" text-anchor=\"middle\" class=\"s\">BG<\/text><path d=\"M57.1 187.8A90 90 0 0 1 24.4 142.8L62.4 130.5A50 50 0 0 0 80.6 155.5Z\" fill=\"#2a8bd6\"/><text x=\"22.6\" y=\"183.5\" text-anchor=\"middle\" class=\"s\">B<\/text><path d=\"M24.4 142.8A90 90 0 0 1 24.4 87.2L62.4 99.5A50 50 0 0 0 62.4 130.5Z\" fill=\"#3d4fc4\"/><text x=\"2.0\" y=\"120.0\" text-anchor=\"middle\" class=\"s\">PB<\/text><path d=\"M24.4 87.2A90 90 0 0 1 57.1 42.2L80.6 74.5A50 50 0 0 0 62.4 99.5Z\" fill=\"#8a3fc0\"/><text x=\"22.6\" y=\"56.5\" text-anchor=\"middle\" class=\"s\">P<\/text><path d=\"M57.1 42.2A90 90 0 0 1 110.0 25.0L110.0 65.0A50 50 0 0 0 80.6 74.5Z\" fill=\"#d03c8f\"/><text x=\"76.6\" y=\"17.3\" text-anchor=\"middle\" class=\"s\">RP<\/text>\n<path class=\"ln\" d=\"M131.63118960624632 48.42604385933926L88.36881039375369 181.57395614066075\" style=\"stroke-width:2.5\"/>\n<text x=\"110\" y=\"112\" text-anchor=\"middle\" class=\"b\">色相<\/text><text x=\"110\" y=\"130\" text-anchor=\"middle\" class=\"s\">(sắc màu)<\/text>\n<rect x=\"250\" y=\"206\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 0%)\"/><text x=\"282\" y=\"219\" class=\"s\">0<\/text><rect x=\"250\" y=\"189\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 10%)\"/><text x=\"282\" y=\"202\" class=\"s\">1<\/text><rect x=\"250\" y=\"172\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 20%)\"/><text x=\"282\" y=\"185\" class=\"s\">2<\/text><rect x=\"250\" y=\"155\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 30%)\"/><text x=\"282\" y=\"168\" class=\"s\">3<\/text><rect x=\"250\" y=\"138\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 40%)\"/><text x=\"282\" y=\"151\" class=\"s\">4<\/text><rect x=\"250\" y=\"121\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 50%)\"/><text x=\"282\" y=\"134\" class=\"s\">5<\/text><rect x=\"250\" y=\"104\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 60%)\"/><text x=\"282\" y=\"117\" class=\"s\">6<\/text><rect x=\"250\" y=\"87\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 70%)\"/><text x=\"282\" y=\"100\" class=\"s\">7<\/text><rect x=\"250\" y=\"70\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 80%)\"/><text x=\"282\" y=\"83\" class=\"s\">8<\/text><rect x=\"250\" y=\"53\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 90%)\"/><text x=\"282\" y=\"66\" class=\"s\">9<\/text><rect x=\"250\" y=\"36\" width=\"26\" height=\"17\" fill=\"hsl(0 0% 100%)\"/><text x=\"282\" y=\"49\" class=\"s\">10<\/text>\n<text x=\"244\" y=\"14\" class=\"b\">明度 (độ sáng)<\/text>\n<rect x=\"312\" y=\"128\" width=\"16\" height=\"30\" fill=\"hsl(4 0% 55%)\"/><rect x=\"328\" y=\"128\" width=\"16\" height=\"30\" fill=\"hsl(4 25% 53%)\"/><rect x=\"344\" y=\"128\" width=\"16\" height=\"30\" fill=\"hsl(4 50% 51%)\"/><rect x=\"360\" y=\"128\" width=\"16\" height=\"30\" fill=\"hsl(4 75% 49%)\"/><rect x=\"376\" y=\"128\" width=\"16\" height=\"30\" fill=\"hsl(4 100% 47%)\"/>\n<text x=\"312\" y=\"100\" class=\"b\">彩度 →<\/text><text x=\"312\" y=\"118\" class=\"s\">(độ bão hòa)<\/text><text x=\"312\" y=\"176\" class=\"s\">xám → tươi<\/text>\n<\/svg><figcaption>Đường đen nối 2 màu đối diện trên vòng = cặp 補色 (màu bổ túc). Thang 明度: 0 đen tuyệt đối, 10 trắng tuyệt đối.<\/figcaption><\/figure>\n<ul><li><span class=\"j\"><ruby>色相<rt>しきそう<\/rt><\/ruby> <i>(sắc màu (tông màu, sắc tướng))<\/i><\/span>: đỏ, vàng, xanh lá, xanh dương…<\/li><li><span class=\"j\"><ruby>明度<rt>めいど<\/rt><\/ruby> <i>(độ sáng màu (độ đậm nhạt))<\/i><\/span>: sáng hay tối, từ 0 (đen, phản xạ 0%) đến 10 (trắng, phản xạ 100%). Công thức gần đúng cho độ sáng tầm trung: độ phản xạ ≈ V × (V − 1) % (V là trị số 明度, từ 0 đến 10).<\/li><li><span class=\"j\"><ruby>彩度<rt>さいど<\/rt><\/ruby> <i>(độ bão hòa (độ tinh khiết màu))<\/i><\/span>: màu tươi, rực đến mức nào (độ \"nguyên chất\").<\/li><\/ul>\n<div class=\"box key\"><b>Ba định nghĩa hay hỏi<\/b><span class=\"j\"><ruby>純色<rt>じゅんしょく<\/rt><\/ruby> <i>(màu thuần)<\/i><\/span>: màu có <b>彩度 cao nhất<\/b> trong cùng một 色相. Mức cao nhất này khác nhau tùy 色相 và 明度.<br><span class=\"j\"><ruby>無彩色<rt>むさいしょく<\/rt><\/ruby> <i>(vô sắc)<\/i><\/span>: đen, xám, trắng. Không có 色相, 彩度 = 0, <b>chỉ có 明度<\/b>.<br><span class=\"j\"><ruby>補色<rt>ほしょく<\/rt><\/ruby> <i>(màu bổ túc)<\/i><\/span>: hai màu trộn vào nhau thì ra 無彩色 (xám); trên vòng Munsell chúng nằm đối diện nhau.<\/div>\n<div class=\"box trap\"><b>Bẫy đề thi<\/b>\"純色とは、各色相の中で最も<u>明度<\/u>の高い色\" (màu thuần là màu có độ sáng cao nhất trong mỗi sắc màu) → <b>SAI<\/b>. Là 彩度 cao nhất.<\/div>\n\n<div class=\"box trap\"><b>Bẫy đề thi<\/b>\"無彩色とは、色相や明度をもたない色\" (màu vô sắc không có cả sắc lẫn độ sáng) → <b>SAI<\/b>. Vô sắc không có 色相 nhưng <b>vẫn có 明度<\/b>.<\/div>\n<h2>2. Cảm giác mà màu tạo ra<\/h2>\n<figure><svg viewBox=\"10 0 420 926\" role=\"img\" aria-label=\"Hiệu ứng tâm lý của màu sắc\" style=\"font-family:'Hiragino Sans','Noto Sans JP','Yu Gothic','IPAGothic',sans-serif\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"926\" rx=\"14\" style=\"fill:#ffffff\"/>\n<text x=\"220.0\" y=\"34.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:20px;fill:#1f2933\">Hiệu ứng tâm lý của màu sắc<\/text>\n<text x=\"220.0\" y=\"55.0\" text-anchor=\"middle\" style=\"font-size:13.5px;fill:#5b6470\">Cùng kích thước, cùng khoảng cách, chỉ khác màu<\/text>\n<rect x=\"12\" y=\"80\" width=\"416\" height=\"176\" rx=\"10\" style=\"fill:#fafafa;stroke:#e0e0e0;stroke-width:1.5\"/>\n<text x=\"24.0\" y=\"104.0\" text-anchor=\"start\" style=\"font-weight:700;font-size:14.5px;fill:#1f2933\">1. Cảm giác xa gần (進出・後退)<\/text>\n<rect x=\"51.0\" y=\"116\" width=\"130\" height=\"74\" style=\"fill:#eceff1;stroke:#37474f;stroke-width:1.5\"/>\n<path d=\"M51.0 190L96.0 168L136.0 168L181.0 190Z\" style=\"fill:#d7ccc8\"/>\n<path d=\"M51.0 116L96.0 140M181.0 116L136.0 140M51.0 190L96.0 168M181.0 190L136.0 168\" style=\"stroke:#37474f;stroke-width:1.2\"/>\n<rect x=\"96.0\" y=\"140\" width=\"40\" height=\"28\" style=\"fill:#e53935;stroke:#37474f;stroke-width:1.2\"/>\n<text x=\"116.0\" y=\"208.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">Tường cuối màu đỏ: hành<\/text>\n<text x=\"116.0\" y=\"223.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">lang trông NGẮN lại<\/text>\n<text x=\"116.0\" y=\"239.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12px;fill:#1e88e5\">進出色 (màu tiến)<\/text>\n<rect x=\"259.0\" y=\"116\" width=\"130\" height=\"74\" style=\"fill:#eceff1;stroke:#37474f;stroke-width:1.5\"/>\n<path d=\"M259.0 190L304.0 168L344.0 168L389.0 190Z\" style=\"fill:#d7ccc8\"/>\n<path d=\"M259.0 116L304.0 140M389.0 116L344.0 140M259.0 190L304.0 168M389.0 190L344.0 168\" style=\"stroke:#37474f;stroke-width:1.2\"/>\n<rect x=\"304.0\" y=\"140\" width=\"40\" height=\"28\" style=\"fill:#1e88e5;stroke:#37474f;stroke-width:1.2\"/>\n<text x=\"324.0\" y=\"208.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">Tường cuối màu xanh: hành<\/text>\n<text x=\"324.0\" y=\"223.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">lang trông SÂU hơn<\/text>\n<text x=\"324.0\" y=\"239.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12px;fill:#1e88e5\">後退色 (màu lùi)<\/text>\n<rect x=\"12\" y=\"266\" width=\"416\" height=\"176\" rx=\"10\" style=\"fill:#fafafa;stroke:#e0e0e0;stroke-width:1.5\"/>\n<text x=\"24.0\" y=\"290.0\" text-anchor=\"start\" style=\"font-weight:700;font-size:14.5px;fill:#1f2933\">2. Cảm giác to nhỏ (膨張・収縮)<\/text>\n<path d=\"M72.0 332L116.0 308L160.0 332Z\" style=\"fill:#90a4ae;stroke:#5d4037;stroke-width:2;stroke-linejoin:round\"/>\n<rect x=\"86.0\" y=\"332\" width=\"60\" height=\"44\" style=\"fill:#ffffff;stroke:#5d4037;stroke-width:2\"/>\n<rect x=\"94.4\" y=\"338.16\" width=\"14.399999999999999\" height=\"11.440000000000001\" style=\"fill:#bbdefb;stroke:#546e7a;stroke-width:2\"/>\n<path d=\"M101.60000000000001 338.16V349.6M94.4 343.88000000000005H108.80000000000001\" style=\"stroke:#546e7a;stroke-width:1.5\"/>\n<rect x=\"94.4\" y=\"357.52\" width=\"14.399999999999999\" height=\"11.440000000000001\" style=\"fill:#bbdefb;stroke:#546e7a;stroke-width:2\"/>\n<path d=\"M101.60000000000001 357.52V368.96M94.4 363.24H108.80000000000001\" style=\"stroke:#546e7a;stroke-width:1.5\"/>\n<rect x=\"123.2\" y=\"338.16\" width=\"14.399999999999999\" height=\"11.440000000000001\" style=\"fill:#bbdefb;stroke:#546e7a;stroke-width:2\"/>\n<path d=\"M130.4 338.16V349.6M123.2 343.88000000000005H137.6\" style=\"stroke:#546e7a;stroke-width:1.5\"/>\n<rect x=\"123.2\" y=\"357.52\" width=\"14.399999999999999\" height=\"11.440000000000001\" style=\"fill:#bbdefb;stroke:#546e7a;stroke-width:2\"/>\n<path d=\"M130.4 357.52V368.96M123.2 363.24H137.6\" style=\"stroke:#546e7a;stroke-width:1.5\"/>\n<text x=\"116.0\" y=\"394.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">Nhà sơn trắng trông TO hơn<\/text>\n<text x=\"116.0\" y=\"410.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12px;fill:#1e88e5\">膨張色 (màu nở)<\/text>\n<path d=\"M280.0 332L324.0 308L368.0 332Z\" style=\"fill:#90a4ae;stroke:#5d4037;stroke-width:2;stroke-linejoin:round\"/>\n<rect x=\"294.0\" y=\"332\" width=\"60\" height=\"44\" style=\"fill:#37474f;stroke:#5d4037;stroke-width:2\"/>\n<rect x=\"302.4\" y=\"338.16\" width=\"14.399999999999999\" height=\"11.440000000000001\" style=\"fill:#bbdefb;stroke:#546e7a;stroke-width:2\"/>\n<path d=\"M309.59999999999997 338.16V349.6M302.4 343.88000000000005H316.79999999999995\" style=\"stroke:#546e7a;stroke-width:1.5\"/>\n<rect x=\"302.4\" y=\"357.52\" width=\"14.399999999999999\" height=\"11.440000000000001\" style=\"fill:#bbdefb;stroke:#546e7a;stroke-width:2\"/>\n<path d=\"M309.59999999999997 357.52V368.96M302.4 363.24H316.79999999999995\" style=\"stroke:#546e7a;stroke-width:1.5\"/>\n<rect x=\"331.2\" y=\"338.16\" width=\"14.399999999999999\" height=\"11.440000000000001\" style=\"fill:#bbdefb;stroke:#546e7a;stroke-width:2\"/>\n<path d=\"M338.4 338.16V349.6M331.2 343.88000000000005H345.59999999999997\" style=\"stroke:#546e7a;stroke-width:1.5\"/>\n<rect x=\"331.2\" y=\"357.52\" width=\"14.399999999999999\" height=\"11.440000000000001\" style=\"fill:#bbdefb;stroke:#546e7a;stroke-width:2\"/>\n<path d=\"M338.4 357.52V368.96M331.2 363.24H345.59999999999997\" style=\"stroke:#546e7a;stroke-width:1.5\"/>\n<text x=\"324.0\" y=\"394.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">Nhà sơn tối trông NHỎ, gọn<\/text>\n<text x=\"324.0\" y=\"409.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">hơn<\/text>\n<text x=\"324.0\" y=\"425.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12px;fill:#1e88e5\">収縮色 (màu co)<\/text>\n<rect x=\"12\" y=\"452\" width=\"416\" height=\"176\" rx=\"10\" style=\"fill:#fafafa;stroke:#e0e0e0;stroke-width:1.5\"/>\n<text x=\"24.0\" y=\"476.0\" text-anchor=\"start\" style=\"font-weight:700;font-size:14.5px;fill:#1f2933\">3. Cảm giác nặng nhẹ (重量感)<\/text>\n<rect x=\"51.0\" y=\"488\" width=\"130\" height=\"76\" style=\"fill:#fafafa;stroke:#37474f;stroke-width:1.5\"/>\n<rect x=\"51.0\" y=\"488\" width=\"130\" height=\"18\" style=\"fill:#eceff1\"/>\n<rect x=\"51.0\" y=\"546\" width=\"130\" height=\"18\" style=\"fill:#4e342e\"/>\n<rect x=\"51.0\" y=\"488\" width=\"130\" height=\"76\" style=\"fill:none;stroke:#37474f;stroke-width:1.5\"/>\n<circle cx=\"116.0\" cy=\"516.2\" r=\"5.0\" style=\"fill:#ffccbc;stroke:#6d4c41;stroke-width:1.2\"/>\n<path d=\"M110.4 531.1Q109.8 521.8 116.0 521.8Q122.2 521.8 121.6 531.1Z\" style=\"fill:#ef6c00\"/>\n<path d=\"M112.9 530.5L112.3 546M119.1 530.5L119.7 546\" style=\"stroke:#455a64;stroke-width:2.5;stroke-linecap:round\"/>\n<circle cx=\"181.0\" cy=\"488\" r=\"10\" style=\"fill:#2e7d32\"/>\n<path d=\"M176.5 488L180.0 492.0L186.0 484.0\" style=\"stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round\"/>\n<text x=\"116.0\" y=\"580.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">Sàn tối, trần sáng: cảm giác<\/text>\n<text x=\"116.0\" y=\"595.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">ổn định<\/text>\n<text x=\"116.0\" y=\"611.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12px;fill:#1e88e5\">Màu tối nên đặt ở dưới<\/text>\n<rect x=\"259.0\" y=\"488\" width=\"130\" height=\"76\" style=\"fill:#fafafa;stroke:#37474f;stroke-width:1.5\"/>\n<rect x=\"259.0\" y=\"488\" width=\"130\" height=\"18\" style=\"fill:#4e342e\"/>\n<rect x=\"259.0\" y=\"546\" width=\"130\" height=\"18\" style=\"fill:#eceff1\"/>\n<rect x=\"259.0\" y=\"488\" width=\"130\" height=\"76\" style=\"fill:none;stroke:#37474f;stroke-width:1.5\"/>\n<circle cx=\"324.0\" cy=\"516.2\" r=\"5.0\" style=\"fill:#ffccbc;stroke:#6d4c41;stroke-width:1.2\"/>\n<path d=\"M318.4 531.1Q317.8 521.8 324.0 521.8Q330.2 521.8 329.6 531.1Z\" style=\"fill:#ef6c00\"/>\n<path d=\"M320.9 530.5L320.3 546M327.1 530.5L327.7 546\" style=\"stroke:#455a64;stroke-width:2.5;stroke-linecap:round\"/>\n<circle cx=\"389.0\" cy=\"488\" r=\"10\" style=\"fill:#d32f2f\"/>\n<path d=\"M385.0 484.0L393.0 492.0M393.0 484.0L385.0 492.0\" style=\"stroke:#fff;stroke-width:3;stroke-linecap:round\"/>\n<text x=\"324.0\" y=\"580.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">Trần tối, sàn sáng: cảm giác<\/text>\n<text x=\"324.0\" y=\"595.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">nặng nề, đè nén<\/text>\n<text x=\"324.0\" y=\"611.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12px;fill:#1e88e5\">Tránh sơn trần tối<\/text>\n<rect x=\"12\" y=\"638\" width=\"416\" height=\"176\" rx=\"10\" style=\"fill:#fafafa;stroke:#e0e0e0;stroke-width:1.5\"/>\n<text x=\"24.0\" y=\"662.0\" text-anchor=\"start\" style=\"font-weight:700;font-size:14.5px;fill:#1f2933\">4. Tương phản màu (色の対比)<\/text>\n<rect x=\"51.0\" y=\"674\" width=\"130\" height=\"76\" rx=\"6\" style=\"fill:#9e9e9e\"/>\n<circle cx=\"116.0\" cy=\"714\" r=\"22\" style=\"fill:#e53935\"/>\n<path d=\"M116.0 692Q118.0 682 124.0 680\" style=\"stroke:#5d4037;stroke-width:3;fill:none\"/>\n<circle cx=\"108.0\" cy=\"706\" r=\"5\" style=\"fill:#ffcdd2;opacity:.8\"/>\n<text x=\"116.0\" y=\"766.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">Đỏ trên nền xám: bình<\/text>\n<text x=\"116.0\" y=\"781.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">thường<\/text>\n<rect x=\"259.0\" y=\"674\" width=\"130\" height=\"76\" rx=\"6\" style=\"fill:#43a047\"/>\n<circle cx=\"324.0\" cy=\"714\" r=\"22\" style=\"fill:#e53935\"/>\n<path d=\"M324.0 692Q326.0 682 332.0 680\" style=\"stroke:#5d4037;stroke-width:3;fill:none\"/>\n<circle cx=\"316.0\" cy=\"706\" r=\"5\" style=\"fill:#ffcdd2;opacity:.8\"/>\n<text x=\"324.0\" y=\"766.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">Đỏ cạnh xanh lá: cả hai RỰC<\/text>\n<text x=\"324.0\" y=\"781.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12.5px;fill:#1f2933\">hơn<\/text>\n<text x=\"324.0\" y=\"797.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:12px;fill:#1e88e5\">補色対比 (màu bổ túc)<\/text>\n<rect x=\"12\" y=\"824\" width=\"416\" height=\"88\" rx=\"10\" style=\"fill:#fffde7;stroke:#fbc02d;stroke-width:1.5\"/>\n<rect x=\"22.0\" y=\"833.0\" width=\"71.4\" height=\"21.0\" rx=\"10.5\" style=\"fill:#f9a825\"/>\n<text x=\"30.0\" y=\"849.0\" text-anchor=\"start\" style=\"font-weight:700;font-size:12px;fill:#fff\">TÓM LẠI<\/text>\n<text x=\"24.0\" y=\"878.0\" style=\"font-size:14px\"><tspan style=\"fill:#1f2933;\">Màu ấm: gần · Màu sáng: to · Màu tối ở dưới: ổn định<\/tspan><\/text>\n<text x=\"24.0\" y=\"900.0\" style=\"font-size:14px\"><tspan style=\"fill:#1f2933;\">Bẫy: 補色 đặt cạnh nhau làm màu nhạt đi → <\/tspan><tspan style=\"fill:#d32f2f;font-weight:700;\">SAI<\/tspan><tspan style=\"fill:#1f2933;\"> (rực hơn)<\/tspan><\/text>\n<\/svg><\/figure>\n<table><thead><tr><th>Cảm giác<\/th><th>Quy tắc<\/th><\/tr><\/thead><tbody>\n<tr><td>Nóng / lạnh<\/td><td>暖色 (màu nóng): đỏ, cam, vàng · 寒色 (màu lạnh): xanh dương, xanh lơ, xanh tím · 中性色 (màu trung tính): xanh lá, tím<\/td><\/tr>\n<tr><td>Gần / xa<\/td><td>暖色 và xanh nõn (黄緑) trông <b>gần<\/b> (進出色) · 寒色 và tím trông <b>xa<\/b> (後退色)<\/td><\/tr>\n<tr><td>To / nhỏ<\/td><td>明度 cao trông <b>nở ra<\/b> (膨張) · 明度 thấp trông co lại<\/td><\/tr>\n<tr><td>Nặng / nhẹ<\/td><td>明度 thấp trông nặng → sơn chân tường tối, phần trên sáng tạo cảm giác vững<\/td><\/tr>\n<tr><td>Sặc sỡ<\/td><td>明度, 彩度 càng cao càng 派手 (sặc sỡ)<\/td><\/tr>\n<tr><td>Diện tích<\/td><td>Cùng màu, diện tích <b>lớn<\/b> trông sáng hơn, tươi hơn (面積効果). Chọn màu sơn từ mẫu nhỏ, sơn lên tường sẽ thấy sáng và rực hơn.<\/td><\/tr>\n<\/tbody><\/table>\n<div class=\"box trap\"><b>Bẫy đề thi<\/b>\"同じ色でもその面積が小さいほど、明るさや鮮やかさが増して見える\" (diện tích càng nhỏ trông càng sáng, tươi) → <b>SAI<\/b>. Diện tích càng <b>lớn<\/b> mới càng sáng, tươi.<\/div>\n\n<h2>3. Tương phản (対比)<\/h2>\n<figure><svg viewBox=\"10 0 420 720\" role=\"img\" aria-label=\"Bốn loại tương phản màu (色の対比)\" style=\"font-family:'Hiragino Sans','Noto Sans JP','Yu Gothic','IPAGothic',sans-serif\"><rect x=\"0.0\" y=\"0.0\" width=\"440.0\" height=\"720.0\" rx=\"14\" style=\"fill:#ffffff;stroke:none;stroke-width:1.5;\"/><text x=\"220.0\" y=\"34.0\" text-anchor=\"middle\" style=\"font-weight:700;font-size:19px;fill:#1f2933\">Bốn loại tương phản (対比)<\/text><text x=\"220.0\" y=\"55.0\" text-anchor=\"middle\" style=\"font-size:13px;fill:#5b6470\">Nhìn hai ô nhỏ ở giữa mỗi hàng<\/text><text x=\"16.0\" y=\"86.0\" text-anchor=\"start\" style=\"font-weight:700;font-size:14.5px;fill:#1f2933\">明度対比: độ sáng<\/text><rect x=\"16.0\" y=\"94.0\" width=\"200.0\" height=\"82.0\" rx=\"8\" style=\"fill:#ffffff;stroke:#b0bec5;stroke-width:1;\"/><rect x=\"88.0\" y=\"110.0\" width=\"56.0\" height=\"50.0\" rx=\"4\" style=\"fill:#8a8a8a;stroke:none;stroke-width:1.5;\"/><rect x=\"224.0\" y=\"94.0\" width=\"200.0\" height=\"82.0\" rx=\"8\" style=\"fill:#111111;stroke:#b0bec5;stroke-width:1;\"/><rect x=\"296.0\" y=\"110.0\" width=\"56.0\" height=\"50.0\" rx=\"4\" style=\"fill:#8a8a8a;stroke:none;stroke-width:1.5;\"/><text x=\"16.0\" y=\"194.0\" text-anchor=\"start\" style=\"font-size:12.5px;fill:#5b6470\">Ô xám trên nền đen trông SÁNG hơn<\/text><text x=\"16.0\" y=\"224.0\" text-anchor=\"start\" style=\"font-weight:700;font-size:14.5px;fill:#1f2933\">彩度対比: độ bão hòa<\/text><rect x=\"16.0\" y=\"232.0\" width=\"200.0\" height=\"82.0\" rx=\"8\" style=\"fill:#f00000;stroke:#b0bec5;stroke-width:1;\"/><rect x=\"88.0\" y=\"248.0\" width=\"56.0\" height=\"50.0\" rx=\"4\" style=\"fill:#b86b6b;stroke:none;stroke-width:1.5;\"/><rect x=\"224.0\" y=\"232.0\" width=\"200.0\" height=\"82.0\" rx=\"8\" style=\"fill:#9a9a9a;stroke:#b0bec5;stroke-width:1;\"/><rect x=\"296.0\" y=\"248.0\" width=\"56.0\" height=\"50.0\" rx=\"4\" style=\"fill:#b86b6b;stroke:none;stroke-width:1.5;\"/><text x=\"16.0\" y=\"332.0\" text-anchor=\"start\" style=\"font-size:12.5px;fill:#5b6470\">Trên nền xám, ô đỏ đục trông TƯƠI hơn<\/text><text x=\"16.0\" y=\"362.0\" text-anchor=\"start\" style=\"font-weight:700;font-size:14.5px;fill:#1f2933\">色相対比: sắc màu<\/text><rect x=\"16.0\" y=\"370.0\" width=\"200.0\" height=\"82.0\" rx=\"8\" style=\"fill:#d7261e;stroke:#b0bec5;stroke-width:1;\"/><rect x=\"88.0\" y=\"386.0\" width=\"56.0\" height=\"50.0\" rx=\"4\" style=\"fill:#f28c28;stroke:none;stroke-width:1.5;\"/><rect x=\"224.0\" y=\"370.0\" width=\"200.0\" height=\"82.0\" rx=\"8\" style=\"fill:#ffe033;stroke:#b0bec5;stroke-width:1;\"/><rect x=\"296.0\" y=\"386.0\" width=\"56.0\" height=\"50.0\" rx=\"4\" style=\"fill:#f28c28;stroke:none;stroke-width:1.5;\"/><text x=\"16.0\" y=\"470.0\" text-anchor=\"start\" style=\"font-size:12.5px;fill:#5b6470\">Ô cam ngả vàng khi ở nền đỏ, ngả đỏ khi ở nền vàng<\/text><text x=\"16.0\" y=\"500.0\" text-anchor=\"start\" style=\"font-weight:700;font-size:14.5px;fill:#1f2933\">補色対比: màu bổ túc<\/text><rect x=\"16.0\" y=\"508.0\" width=\"200.0\" height=\"82.0\" rx=\"8\" style=\"fill:#8a8a8a;stroke:#b0bec5;stroke-width:1;\"/><rect x=\"88.0\" y=\"524.0\" width=\"56.0\" height=\"50.0\" rx=\"4\" style=\"fill:#e8231a;stroke:none;stroke-width:1.5;\"/><rect x=\"224.0\" y=\"508.0\" width=\"200.0\" height=\"82.0\" rx=\"8\" style=\"fill:#0f8f57;stroke:#b0bec5;stroke-width:1;\"/><rect x=\"296.0\" y=\"524.0\" width=\"56.0\" height=\"50.0\" rx=\"4\" style=\"fill:#e8231a;stroke:none;stroke-width:1.5;\"/><text x=\"16.0\" y=\"608.0\" text-anchor=\"start\" style=\"font-size:12.5px;fill:#5b6470\">Đỏ trên nền xanh lục (bổ túc) trông RỰC hơn<\/text><rect x=\"12.0\" y=\"628.0\" width=\"416.0\" height=\"82.0\" rx=\"10\" style=\"fill:#fffde7;stroke:#fbc02d;stroke-width:1.5;\"/><rect x=\"22.0\" y=\"637.0\" width=\"72.0\" height=\"21.0\" rx=\"10\" style=\"fill:#f9a825;stroke:none;stroke-width:1.5;\"/><text x=\"31.0\" y=\"652.0\" text-anchor=\"start\" style=\"font-weight:700;font-size:12px;fill:#fff\">TÓM LẠI<\/text><text x=\"24.0\" y=\"680.0\" text-anchor=\"start\" style=\"font-size:14px;fill:#1f2933\">Hai ô nhỏ trong mỗi hàng là CÙNG MỘT MÀU.<\/text><text x=\"24.0\" y=\"702.0\" text-anchor=\"start\" style=\"font-size:14px;fill:#1f2933\">Trông khác nhau là do màu nền.<\/text><\/svg><\/figure>\n<table><thead><tr><th>Tương phản<\/th><th>Đặt thế nào<\/th><th>Trông ra sao<\/th><\/tr><\/thead><tbody><tr><td>明度対比 (độ sáng)<\/td><td>Hai màu khác độ sáng cạnh nhau<\/td><td>Chênh sáng tối trông lớn hơn<\/td><\/tr><tr><td>彩度対比 (độ bão hòa)<\/td><td>Cùng màu, khác độ bão hòa<\/td><td>Chênh độ bão hòa trông lớn hơn<\/td><\/tr><tr><td>色相対比 (sắc màu)<\/td><td>Một màu đặt trên nền màu khác<\/td><td>Ngả về phía màu bổ túc của nền<\/td><\/tr><tr><td><b>補色対比<\/b> (màu bổ túc)<\/td><td>Hai màu bổ túc cạnh nhau<\/td><td><b>Cả hai tươi hơn<\/b><\/td><\/tr><\/tbody><\/table>\n<div class=\"box trap\"><b>Bẫy đề thi<\/b>\"補色を対比すると、同化し、互いにあざやかさが<u>失われて<\/u>見える\" (đặt 2 màu bổ túc cạnh nhau thì chúng hòa vào nhau, giảm độ bão hòa) → <b>SAI<\/b>. Ngược lại, chúng làm nhau tươi hơn.<\/div>\n<div class=\"box key\"><b>Kiến thức bổ sung<\/b><table class=\"kt\"><thead><tr><th>Từ khóa<\/th><th>Cần nhớ<\/th><\/tr><\/thead><tbody><tr><td><b>視認性<\/b> (độ dễ nhận thấy)<\/td><td>Chênh lệch độ sáng hoặc độ bão hòa giữa màu chữ và màu nền càng lớn thì càng dễ nhìn (R07 前期).<\/td><\/tr><tr><td><b>誘目性<\/b> (độ thu hút ánh nhìn)<\/td><td>Màu đỏ có độ bão hòa cao thu hút mắt mạnh nên dùng cho biển cấm, cảnh báo nguy hiểm (R06 後期).<\/td><\/tr><tr><td><b>減法混色<\/b> (trộn trừ, với chất màu như mực in, sơn)<\/td><td>Ba màu cơ bản trộn đều thì ra màu gần đen. Khác với ánh sáng (trộn cộng) ra màu trắng (R04 後期).<\/td><\/tr><\/tbody><\/table><\/div>","qs":[{"id":"c1","y":"R01 前期","src":"42998","no":3,"s":"色に関する記述として、最も不適当なものはどれか。","sv":"Nhận định nào về màu sắc là SAI nhất?","a":2,"o":["一般に明度や彩度が高いほど、派手に感じられる。","純色とは、各色相の中で最も明度の高い色をいう。","無彩色とは、色味をもたない明度だけをもつ色をいう。","色の温度感覚には、暖色や寒色と、それらに属さない中性色がある。"],"ov":["Thông thường độ sáng và độ bão hòa càng cao thì màu càng có cảm giác sặc sỡ.","Màu thuần là màu có ĐỘ SÁNG cao nhất trong mỗi sắc màu.","Màu vô sắc là màu không có sắc, chỉ có độ sáng.","Cảm giác nhiệt độ của màu gồm màu nóng, màu lạnh và màu trung tính không thuộc hai nhóm đó."],"w":["Đúng. Màu càng sáng và càng tươi (độ bão hòa cao) thì càng gây cảm giác sặc sỡ.","SAI. 純色 là màu có 彩度 (độ bão hòa) cao nhất, không phải 明度.","Đúng. 無彩色 là đen, xám, trắng: không có 色相, 彩度 = 0, chỉ khác nhau ở 明度 (sáng tối).","Đúng. Màu nóng (đỏ, cam) cho cảm giác ấm, màu lạnh (xanh) cho cảm giác mát; xanh lá, tím là trung tính."]},{"id":"c2","y":"H30 後期","src":"40137","no":3,"s":"色に関する記述として、最も不適当なものはどれか。","sv":"Nhận định nào về màu sắc là SAI nhất?","a":3,"o":["色の膨張や収縮の感覚は、一般に明度が高い色ほど膨張して見える。","同じ色でもその面積が大きいほど、明るさや、あざやかさが増して見える。","補色を対比すると、同化し、互いにあざやかさが失われて見える。","暖色は、寒色に比べ一般に近距離に感じられる。"],"ov":["Về cảm giác nở ra hay co lại, màu có độ sáng càng cao trông càng nở ra.","Cùng một màu, diện tích càng lớn trông càng sáng và tươi hơn.","Đặt hai màu bổ túc cạnh nhau thì chúng đồng hóa và cùng giảm độ bão hòa.","Màu nóng thường cho cảm giác gần hơn màu lạnh."],"w":["Đúng. Màu sáng trông to ra (膨張色), màu tối trông thu nhỏ lại (収縮色).","Đúng. Hiệu ứng diện tích (面積効果): mảng màu càng lớn thì trông càng sáng và càng tươi.","SAI. Đặt hai màu bổ túc cạnh nhau (補色対比) thì cả hai trông <b>tươi hơn<\/b>, không đồng hóa và không nhạt đi.","Đúng. Màu nóng là màu tiến (進出色): trông gần hơn so với màu lạnh."]},{"id":"c3","y":"R07 前期","src":"86783","no":2,"s":"色に関する一般的な記述として、最も不適当なものはどれか。","sv":"Nhận định nào về màu sắc nói chung là SAI nhất?","a":3,"o":["対比する色の明度や彩度の差が大きくなると、視認性は向上する。","色彩によって感じられる距離感は異なり、寒色は暖色に比べて遠くに感じられる。","補色関係にある色どうしを並べると、同化して互いの鮮やかさが失われて見える。","色の重量感は明度に左右され、明度の高い色は軽く、明度の低い色は重く感じられる。"],"ov":["Chênh lệch độ sáng hoặc độ bão hòa giữa các màu tương phản càng lớn thì càng dễ nhận thấy.","Màu sắc tạo cảm giác khoảng cách khác nhau: màu lạnh cảm thấy xa hơn màu nóng.","Đặt cạnh nhau hai màu bổ túc thì chúng bị đồng hóa và giảm độ bão hòa.","Cảm giác nặng của màu phụ thuộc độ sáng: màu sáng cảm thấy nhẹ, màu tối cảm thấy nặng."],"w":["Đúng. Dễ nhìn hay không chủ yếu do độ chênh giữa chữ và nền, nhất là chênh 明度. Ví dụ chữ đen trên nền vàng nhìn rõ từ xa nên dùng cho biển cảnh báo.","Đúng. Màu lạnh = 後退色 (lùi xa), màu nóng = 進出色 (tiến gần).","SAI. Hai màu bổ túc đặt cạnh nhau thì TƯƠNG PHẢN, mỗi màu trông TƯƠI HƠN (補色対比). Đồng hóa (同化) xảy ra khi màu bị bao quanh bởi màu gần giống nó.","Đúng. Ví dụ đồ trên cao sơn màu sáng cho nhẹ, chân tường màu tối cho vững."]},{"id":"c4","y":"R03 前期","src":"56888","no":3,"s":"色に関する記述として、最も不適当なものはどれか。","sv":"Nhận định nào về màu sắc là SAI nhất?","a":2,"o":["一般に明度が高い色ほど膨張して見える。","一般に同じ色でもその面積が小さいほど、明るさや鮮やかさが増して見える。","2つの有彩色を混ぜて灰色になるとき、その2色は互いに補色の関係にある。","補色どうしを対比すると、互いに強調しあい、鮮やかさが増して見える。"],"ov":["Nói chung, màu có độ sáng càng cao thì trông càng nở to ra.","Nói chung, cùng một màu nhưng diện tích càng nhỏ thì trông càng sáng và tươi hơn.","Khi trộn hai màu hữu sắc mà ra màu xám thì hai màu đó là màu bổ túc của nhau.","Đặt hai màu bổ túc cạnh nhau thì chúng làm nổi nhau, trông tươi hơn."],"w":["Đúng. Màu sáng là 膨張色 (màu nở), màu tối là 収縮色 (màu co).","SAI. Ngược lại: diện tích càng LỚN thì độ sáng và độ bão hòa trông càng CAO (面積効果). Vì vậy chọn màu sơn tường theo mẫu nhỏ thì sơn xong thường thấy sáng và rực hơn.","Đúng. Hai màu bổ túc (補色) là cặp màu trộn vào nhau sẽ triệt tiêu sắc màu, cho ra màu xám.","Đúng. Đây là tương phản bổ túc (補色対比): hai màu bổ túc đặt cạnh nhau làm nhau trông tươi hơn."]},{"id":"c5","y":"R04 後期","src":"68901","no":3,"s":"色に関する記述として、最も不適当なものはどれか。","sv":"Nhận định nào về màu sắc là SAI nhất?","a":1,"o":["純色とは、各色相の中で最も明度の高い色をいう。","色彩によって感じられる距離感は異なり、暖色は寒色に比べて近くに感じられやすい。","印刷物や塗料等の色料の三原色を同量で混色すると、黒に近い色になる。","明度と彩度を合わせて色の印象を表したものを、トーン（色調）という。"],"ov":["Màu thuần là màu có độ sáng cao nhất trong mỗi sắc màu.","Cảm giác khoảng cách khác nhau theo màu: màu nóng dễ cảm thấy gần hơn màu lạnh.","Trộn đều ba màu cơ bản của chất màu (mực in, sơn) sẽ được màu gần đen.","Tông màu (トーン, 色調) biểu thị ấn tượng của màu bằng cách kết hợp độ sáng và độ bão hòa."],"w":["SAI. 純色 là màu có độ BÃO HÒA cao nhất trong mỗi sắc màu (không pha trắng, đen hay xám).","Đúng. Màu nóng là 進出色 (tiến gần), màu lạnh là 後退色 (lùi xa).","Đúng. Chất màu trộn theo kiểu trộn trừ (減法混色): càng trộn càng tối. Ngược lại, ánh sáng trộn cộng: đỏ + lục + lam ra trắng.","Đúng. Ví dụ tông nhạt (pale), tông đậm (deep)."]},{"id":"c6","y":"R05 前期","src":"72143","no":3,"s":"色に関する記述として、最も不適当なものはどれか。","sv":"Nhận định nào về màu sắc là SAI nhất?","a":1,"o":["無彩色とは、色みを表す色相や明るさを表す明度をもたない色をいう。","補色どうしを対比すると、互いに強調しあい、鮮やかさが増して見える。","色の温度感覚には、暖色や寒色、それらに属さない中性色がある。","2つの有彩色を混ぜて灰色になるとき、その2色は互いに補色の関係にある。"],"ov":["Màu vô sắc là màu không có sắc màu (cho biết màu gì) và không có độ sáng.","Đặt hai màu bổ túc cạnh nhau thì chúng làm nổi nhau, trông tươi hơn.","Cảm giác nóng lạnh của màu gồm màu nóng, màu lạnh và màu trung tính không thuộc hai nhóm đó.","Khi trộn hai màu hữu sắc mà ra màu xám thì hai màu đó là màu bổ túc của nhau."],"w":["SAI. Màu vô sắc (trắng, xám, đen) không có sắc màu và độ bão hòa, nhưng VẪN CÓ độ sáng. Các màu vô sắc khác nhau chính là nhờ độ sáng.","Đúng. Tương phản bổ túc (補色対比): hai màu đối nhau trên vòng màu làm nhau nổi bật hơn.","Đúng. 暖色 (đỏ, cam, vàng) cho cảm giác nóng, 寒色 (xanh dương) cho cảm giác lạnh; lục và tím không nghiêng hẳn bên nào nên gọi là 中性色.","Đúng. Cặp màu bổ túc khi trộn sẽ mất sắc màu, chỉ còn màu xám."]},{"id":"c7","y":"R06 後期","src":"81350","no":1,"s":"色に関する記述として、最も不適当なものはどれか。","sv":"Nhận định nào về màu sắc là SAI nhất?","a":2,"o":["マンセル表色系は、色彩を色相、明度、彩度の3要素によって表示する。","純色とは、各色相の中で最も明度の高い色をいう。","一般に同じ色でもその面積が大きいほど、明度や彩度が高く見える。","彩度の高い赤色は、誘目性が高く、禁止や高度の危険を示す場合に用いられる。"],"ov":["Hệ màu Munsell biểu thị màu bằng 3 thuộc tính: sắc màu, độ sáng và độ bão hòa.","Màu thuần là màu có độ sáng cao nhất trong mỗi sắc màu.","Nói chung, cùng một màu nhưng diện tích càng lớn thì độ sáng và độ bão hòa trông càng cao.","Màu đỏ có độ bão hòa cao rất dễ thu hút ánh nhìn, nên dùng để báo cấm hoặc nguy hiểm cao."],"w":["Đúng. Ví dụ ký hiệu 5R 4/14: sắc màu 5R, độ sáng 4, độ bão hòa 14.","SAI. 純色 là màu có độ BÃO HÒA cao nhất. Câu sai này ra lại từ R04 後期.","Đúng. Đây là hiệu ứng diện tích (面積効果), nên chọn màu sơn từ mẫu nhỏ cần lưu ý.","Đúng. Màu đỏ tươi rất dễ đập vào mắt (誘目性 cao) nên dùng cho biển cấm, cảnh báo nguy hiểm."]}]}]}];</script>
+<script>
+{
+/* ===== MỞ CHỦ ĐỀ (đổi ở đây) =====
+   Số chủ đề đã mở cho người học. Mở thêm 1 chủ đề: tăng số này, chạy "node build.js", đăng thư mục public/. */
+const OPEN=1;
+/* ================================== */
+const SS=window.SESSIONS.sort((a,b)=>a.n-b.n);
+const app=document.getElementById('app');
+const KEY='hocthu-shikisai';
+let S={res:{},cur:{},vi:true,pv:false};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.skDoi&&window.skDoi()}; // skDoi: đồng bộ (src/cong.html)
+SS.forEach(s=>{s.idx=s.n-1;s.topics.forEach(t=>{t.s=s})});
+const canPv=SS.some(s=>s.n>OPEN&&s.topics.length); /* bản công khai không kèm nội dung chủ đề khoá */
+const isOpen=s=>s.n<=OPEN||(S.pv&&canPv);
+const openSS=()=>SS.filter(isOpen);
+const allT=()=>openSS().flatMap(s=>s.topics);
+const allQ=()=>allT().flatMap(t=>t.qs.map(q=>({...q,t})));
+const icons={
+wind:'<path d="M6 20h28a6 6 0 1 0-6-6M6 30h36a6 6 0 1 1-6 6M6 40h18"/>',
+sun:'<circle cx="27" cy="27" r="9"/><path d="M27 6v6M27 42v6M6 27h6M42 27h6M12 12l4 4M38 38l4 4M42 12l-4 4M16 38l-4 4"/>',
+bulb:'<path d="M18 30a12 12 0 1 1 18 0c-2 2-3 4-3 7H21c0-3-1-5-3-7zM21 42h12M23 47h8"/>',
+sound:'<path d="M8 21h8l10-8v28l-10-8H8z"/><path d="M33 19a10 10 0 0 1 0 16M38 13a18 18 0 0 1 0 28"/>',
+drop:'<path d="M27 8C20 18 15 25 15 32a12 12 0 0 0 24 0c0-7-5-14-12-24z"/><path d="M21 33a6 6 0 0 0 6 6"/>',
+color:'<circle cx="20" cy="22" r="10"/><circle cx="34" cy="22" r="10"/><circle cx="27" cy="34" r="10"/>',
+ac:'<rect x="6" y="12" width="42" height="18" rx="3"/><path d="M12 24h30M14 36l-3 8M27 36v8M40 36l3 8"/>',
+beam:'<path d="M6 18h42M6 26h42M27 18v8"/><path d="M10 26l-4 10h8zM44 26l-4 10h8z"/><path d="M27 6v8l-3-3M27 14l3-3"/>',
+law:'<path d="M27 8v38M14 46h26M10 16h34"/><path d="M10 16l-6 14a6 6 0 0 0 12 0zM44 16l-6 14a6 6 0 0 0 12 0z"/>',
+shield:'<path d="M27 6l17 6v12c0 11-7 19-17 24C17 43 10 35 10 24V12z"/><path d="M19 27l6 6 11-12"/>',
+brick:'<rect x="6" y="10" width="42" height="34" rx="2"/><path d="M6 21h42M6 32h42M18 10v11M36 10v11M27 21v11M14 32v12M40 32v12"/>',
+chart:'<path d="M8 8v38h40"/><rect x="14" y="14" width="18" height="6"/><rect x="22" y="24" width="20" height="6"/><rect x="30" y="34" width="14" height="6"/>',
+check:'<rect x="8" y="6" width="38" height="44" rx="3"/><path d="M15 18l4 4 7-7M15 32l4 4 7-7M30 19h10M30 33h10"/>',
+roof:'<path d="M4 28L27 10l23 18"/><path d="M10 24v20h34V24"/><path d="M10 34h34" stroke-dasharray="3 3"/>',
+crane:'<path d="M14 48V8M14 10h34M14 18l10-8M44 10v14"/><rect x="39" y="24" width="10" height="7"/><path d="M8 48h14"/>',
+pile:'<path d="M6 16h42"/><path d="M6 16q6-4 12 0t12 0t12 0t6 0"/><path d="M16 16v32M27 16v32M38 16v32"/><path d="M13 48h6M24 48h6M35 48h6"/>',
+rebar:'<path d="M8 14h38M8 26h38M8 38h38M14 8v38M27 8v38M40 8v38"/>',
+paint:'<rect x="8" y="8" width="30" height="14" rx="3"/><path d="M38 15h6v10H23v6"/><rect x="19" y="31" width="8" height="16" rx="2"/>',
+book:'<path d="M8 10h16a4 4 0 0 1 4 4v32a4 4 0 0 0-4-4H8zM46 10H30a4 4 0 0 0-4 4v32a4 4 0 0 1 4-4h16z"/>',
+lock:'<rect x="12" y="24" width="30" height="22" rx="3"/><path d="M18 24v-6a9 9 0 0 1 18 0v6"/>'};
+const ico=n=>`<svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ac)" aria-hidden="true">${icons[n]||icons.book}</svg>`;
+const stat=qs=>{let d=0,c=0;qs.forEach(q=>{if(q.id in S.res){d++;if(S.res[q.id])c++}});return{d,c,n:qs.length}};
+const sQs=s=>s.topics.flatMap(t=>t.qs);
+const wrongs=()=>allQ().filter(q=>S.res[q.id]===0);
+const top=(title,to)=>`<div class="top"><button class="back" data-go="${to}" aria-label="Quay lại">‹</button><b>${title}</b></div>`;
+let quiz=null;
+
+function home(){
+  const Q=allQ(),st=stat(Q),w=wrongs().length,tot=SS.reduce((a,s)=>a+sQs(s).length,0);
+  const nOpen=openSS().length;
+  app.innerHTML=`<main>${window.skDangXuat?'<div style="display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-bottom:8px"><small id="ten" style="min-width:0;overflow-wrap:anywhere"></small><button class="tog" id="out" style="flex:none;min-height:44px">Đăng xuất</button></div>':''}<div class="hero"><p id="pvtap">2級建築施工管理技士 · 第一次検定</p><h1>Học 施工管理 theo chủ đề</h1>
+  <p>${SS.length} chủ đề · đã mở ${nOpen} · ${Q.length} câu 過去問 có đáp án và giải thích</p>
+  <div class="bar"><i style="width:${st.n?st.d/st.n*100:0}%"></i></div><p>Đã làm ${st.d}/${st.n} câu · đúng ${st.c}</p></div>
+  <details style="margin:12px 0"><summary style="cursor:pointer;font-weight:700">Kỳ thi 2級建築施工管理 gồm gì?</summary><table class="terms"><tbody><tr><td><b>第一次検定</b> (vòng 1)</td><td>Môn 建築学等, 施工管理法, 法規. Trắc nghiệm tô phiếu: kiến thức chọn 1 trong 4, năng lực chọn trong 5. Đạt từ 60% (có thể điều chỉnh). Đỗ được danh hiệu 2級建築施工管理技士補.</td></tr><tr><td><b>第二次検定</b> (vòng 2)</td><td>Thi sau khi đỗ vòng 1 và có đủ kinh nghiệm thực tế (đường thông thường: từ 3 năm). Đạt từ 60%. Đỗ được 2級建築施工管理技士, làm được 主任技術者.</td></tr><tr><td>Tuổi dự vòng 1</td><td>từ 17 tuổi tính trong năm thi</td></tr><tr><td>App này</td><td>luyện <b>vòng 1</b> bằng câu 過去問</td></tr></tbody></table></details>
+  ${S.pv&&canPv?`<div class="pvbar">Chế độ xem trước: đang mở tất cả ${SS.length} chủ đề (${tot} câu). Chỉ máy này thấy. <button id="pvoff">Tắt</button></div>`:''}
+  <div class="slist">${SS.map(s=>{
+    if(!isOpen(s))return `<div class="sess locked">${ico('lock')}<span><b>Chủ đề ${s.n} · <span class="jp">${s.jp}</span></b><small>${s.vi}</small><span class="pg">Sắp mở</span></span></div>`;
+    const x=stat(sQs(s));
+    return `<button class="sess" data-go="b${s.n}">${ico(s.icon)}<span><b>Chủ đề ${s.n} · <span class="jp">${s.jp}</span></b><small>${s.vi} · ${s.topics.length} mục</small><span class="pg">${x.d?`Đã làm ${x.d}/${x.n} · đúng ${x.c}`:`${x.n} câu 過去問`}</span></span></button>`}).join('')}</div>
+  <button class="wide" data-go="review" ${w||S.cur.review?'':'disabled'}>Ôn lại câu làm sai (${w})</button>
+  ${window.skDoi?'':'<button class="wide" data-go="chuyen">Chuyển sang máy khác</button>'}
+  <button class="wide" data-go="nguon">Nguồn và lưu ý</button>
+  <p class="note" style="margin-top:14px">Cách học: chọn chủ đề → đọc lý thuyết từng mục → bấm "Làm bài tập" → mỗi câu có đáp án và giải thích. Câu làm sai được lưu ${window.skDoi?'theo tài khoản':'trên máy này'} để ôn lại.</p>
+  </main>`;
+  if(window.skDangXuat){ // chỉ có ở bản đăng nhập (src/cong.html)
+    document.getElementById('ten').textContent=window.skTen;
+    document.getElementById('out').onclick=()=>{if(confirm('Đăng xuất khỏi tài khoản này?'))window.skDangXuat()};
+  }
+}
+
+/* Mã chuyển máy: "SK1.<câu đúng>|<câu sai>" */
+const makeCode=()=>'SK1.'+[1,0].map(v=>Object.keys(S.res).filter(k=>S.res[k]===v).join(',')).join('|');
+function loadCode(text){
+  const m=text.replace(/\s/g,'').match(/^SK1\.([a-z0-9,]*)\|([a-z0-9,]*)$/i);
+  if(!m)return -1;
+  let add=0;
+  [[m[1],1],[m[2],0]].forEach(([l,v])=>l.split(',').filter(Boolean).forEach(id=>{if(!Object.hasOwn(S.res,id)){S.res[id]=v;add++}})); /* gộp, không đè kết quả đang có */
+  save();return add;
+}
+const boxCss='width:100%;font:13px/1.4 monospace;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)';
+function transferView(){
+  app.innerHTML=top('Chuyển sang máy khác','home')+`<main>
+  <p>${window.skDoi?'Tiến độ đã tự lưu theo tài khoản: đăng nhập ở máy khác là thấy. Mã dưới đây chỉ để cất dự phòng.':'Lịch sử học chỉ nằm trong trình duyệt của máy này. Dùng mã dưới đây để mang sang máy khác hoặc để cất dự phòng.'}</p>
+  <h3>1. Ở máy cũ: chép mã</h3>
+  <textarea id="code" readonly rows="4" style="${boxCss}" aria-label="Mã của máy này">${makeCode()}</textarea>
+  <button class="wide" id="copy">Chép mã</button>
+  <h3>2. Ở máy mới: dán mã rồi nhập</h3>
+  <textarea id="paste" rows="4" style="${boxCss}" aria-label="Dán mã vào đây" placeholder="Dán mã vào đây"></textarea>
+  <button class="wide" id="load">Nhập mã</button>
+  <p id="msg" role="status"></p>
+  <p class="note">Mẹo: tự gửi mã cho mình qua LINE. Nên thêm trang này vào màn hình chính của điện thoại (nút Chia sẻ hoặc menu của trình duyệt) để đỡ bị mất dữ liệu khi lâu không mở.</p>
+  </main>`;
+}
+function sourceView(){
+  app.innerHTML=top('Nguồn và lưu ý','home')+`<main>
+  <h3>Đề thi</h3><p>Các câu hỏi lấy từ 過去問 của 2級建築施工管理技術検定 第一次検定 (đơn vị tổ chức: 一般財団法人 建設業振興基金). Kỳ thi của từng câu ghi ở đầu câu.</p>
+  <h3>Bản dịch và giải thích</h3><p>Phần lý thuyết, bản dịch tiếng Việt và lời giải thích do người làm app biên soạn để tự học. Đây không phải tài liệu chính thức của đơn vị tổ chức thi và có thể còn sai sót.</p>
+  <h3>Ảnh</h3><p>Ảnh của tác giả khác có ghi tên và giấy phép ngay dưới ảnh.</p>
+  <h3>Báo lỗi</h3><p>Thấy chỗ sai, hãy nhắn cho người đã gửi bạn đường link này.</p>
+  <h3>Bản quyền</h3><p>© 2026 VM_DUC. Phần lý thuyết, bản dịch, lời giải thích, hình tự làm và giao diện do người làm app giữ quyền. Không sao chép, đăng lại hoặc bán khi chưa được đồng ý. Đề thi và ảnh của tác giả khác thuộc về chủ của chúng.</p></main>`;
+}
+
+function sessionView(s){
+  app.innerHTML=top(`Chủ đề ${s.n} · <span class="jp">${s.jp}</span>`,'home')+`<main><p class="lead">${s.vi}</p>
+  ${s.intro||''}
+  <div class="grid">${s.topics.map(t=>{const x=stat(t.qs);return `<button class="tile" data-go="${t.id}">${ico(t.icon)}<span><b class="jp">${t.jp}</b><small>${t.vi}</small><span class="pg">${x.d?`Đúng ${x.c}/${x.n}`:`${x.n} câu`}</span></span></button>`}).join('')}</div>
+  </main>`;
+}
+
+const DUP={"a1": "Chủ đề 3 (建築設備), câu 21", "a2": "Chủ đề 3 (建築設備), câu 17", "a3": "Chủ đề 3 (建築設備), câu 16", "a4": "Chủ đề 3 (建築設備), câu 34", "s8": "Chủ đề 3 (建築設備), câu 32", "b3s21": "Chủ đề 1 (空気調和設備), câu 1", "b3s17": "Chủ đề 1 (空気調和設備), câu 2", "b3s16": "Chủ đề 1 (空気調和設備), câu 3", "b3s34": "Chủ đề 1 (空気調和設備), câu 4", "b3s32": "Chủ đề 1 (採光・照明), câu 8", "b3k9": "cùng chủ đề này, câu 18", "b3k18": "cùng chủ đề này, câu 9"};
+function fmtT(h){
+  return h
+   .replace(/^◆(.+?)‖(.+)$/gm,(m,a,b)=>`<div class="pt"><p class="pj">${a.trim()}</p><p class="pv">${b.trim()}</p></div>`)
+   .replace(/⟦([^⟧|]+)\|([^⟧]+)⟧/g,'<b class="kw"><ruby>$1<rt>$2</rt></ruby></b>')
+   .replace(/⟦([^⟧]+)⟧/g,'<b class="kw">$1</b>')
+   .replace(/⟨([^⟩]+)⟩/g,'<b class="nm">$1</b>');
+}
+function theory(t){
+  const x=stat(t.qs);
+  app.innerHTML=top(`<span class="jp">${t.jp}</span> · ${t.vi}`,'b'+t.s.n)+`<main>${fmtT(t.theory)}
+  <h2>Từ vựng 用語</h2><div class="scroll"><table class="terms voc"><tbody>${t.terms.map(r=>`<tr><td class="jp tw"><ruby>${r[0]}<rt>${r[1]}</rt></ruby></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+  </main><div class="cta"><button data-go="${t.id}-quiz">Làm bài tập · ${x.n} câu 過去問${x.d?` (đã đúng ${x.c})`:''}</button></div>`;
+  const hs=app.querySelectorAll('main h2');if(hs.length<4)return;
+  const toc=document.createElement('details');toc.className='toc';toc.innerHTML='<summary>Mục lục</summary>';
+  hs.forEach(x=>{const c=x.cloneNode(true);c.querySelectorAll('rt').forEach(r=>r.remove());const b=document.createElement('button');b.textContent=c.textContent;b.onclick=()=>x.scrollIntoView();toc.append(b)});
+  app.querySelector('main').prepend(toc);
+}
+
+/* bài đang làm dở được lưu trong S.cur[key] để tải lại trang không mất */
+function startQuiz(list,key,title,back){
+  quiz={list,i:0,pick:null,right:0,wrong:[],key,title,back};
+  const c=S.cur[key];if(!c)return;
+  const by=new Map(allQ().map(q=>[q.id,q])),l=c.ids.map(id=>by.get(id));
+  if(l.every(Boolean)&&c.i<l.length)Object.assign(quiz,{list:l,i:c.i,pick:c.pick,right:c.right,wrong:c.wrong.map(id=>by.get(id)).filter(Boolean)});
+}
+function keep(){
+  const Q=quiz;
+  if(Q.i>=Q.list.length)delete S.cur[Q.key];
+  else S.cur[Q.key]={ids:Q.list.map(q=>q.id),i:Q.i,pick:Q.pick,right:Q.right,wrong:Q.wrong.map(q=>q.id)};
+  save();
+}
+
+function kwHtml(q){
+  const txt=q.s+q.o.join('');
+  const k=q.t.terms.filter(r=>txt.includes(r[0]));
+  return k.length?`<div class="kwbox"><b>📖 Giải thích từ khóa</b><div class="kw">${k.map(r=>`<span class="jp"><ruby>${r[0]}<rt>${r[1]}</rt></ruby> ${r[2]}</span>`).join('')}</div></div>`:'';
+}
+
+/* q.a là 1 số, hoặc [2 số] với đề 「2つ選べ」 */
+const ans=q=>[].concat(q.a),right=(q,p)=>[].concat(p).sort().join()===ans(q).join();
+function quizView(){
+  const Q=quiz,q=Q.list[Q.i],n=Q.list.length,done=Q.pick!==null;
+  const A=ans(q),ok=done&&right(q,Q.pick),P=done?[].concat(Q.pick):Q.sel||[];
+  app.innerHTML=top(Q.title,Q.back)+`<main>
+  <div class="qhead"><span class="tag">${q.y}</span><span class="cnt">Câu ${Q.i+1}/${n}${Q.key==='review'?` · ${q.t.jp}`:''}</span><span style="flex:1"></span>
+  <button class="tog" id="vi" aria-pressed="${S.vi}"><span class="sw"></span>Dịch + từ khóa</button></div>
+  <div class="prog"><i style="width:${(Q.i+(done?1:0))/n*100}%"></i></div>
+  ${q.img||''}<p class="q">${q.s}</p>${S.vi?`<p class="vi">${q.sv}</p>${kwHtml(q)}`:''}
+  <div class="opts">${q.o.map((o,i)=>{const no=i+1;let c='';if(done){if(A.includes(no))c='right';else if(P.includes(no))c='wrong'}else if(P.includes(no))c='sel';
+    return `<button class="opt ${c}" data-pick="${no}" ${done?'disabled':''}><span class="no">${no}</span><span>${o}${S.vi?`<span class="vi">${q.ov[i]}</span>`:''}</span></button>`}).join('')}</div>
+  ${done?`<div class="fb ${ok?'good':'bad'}"><h3>${ok?'Chính xác':'Chưa đúng'} · đáp án ${A.join(' và ')}</h3><ol>${q.w.map((w,i)=>`<li class="${A.includes(i+1)?'ans':''}">${w}</li>`).join('')}</ol>${DUP[q.id]?`<p style="margin:10px 0 0;font-size:13px">Câu này giống câu ở ${DUP[q.id]}.</p>`:''}${q.src?`<p style="margin:10px 0 0;font-size:13px"><a href="https://kenchikusekou2.kakomonn.com/questions/${q.src}" target="_blank" rel="noopener">Nguồn: ${q.y} 問${q.no} · 過去問ドットコム ↗</a></p>`:''}</div>
+  <div class="row2"><button data-go="${q.t.id}">Xem lại lý thuyết</button><button class="pri" id="next">${Q.i+1<n?'Câu tiếp':'Xem kết quả'}</button></div>`:`<p class="note">${A.length>1?'Đề này chọn 2 đáp án. Bấm đủ 2 câu thì app chấm.':q.hint||(/不適当|誤っている/.test(q.s)?'Chọn câu bạn cho là 最も不適当 (sai / không thích hợp nhất).':'Đọc kỹ xem đề hỏi gì rồi chọn 1 đáp án.')}</p>`}
+  ${Q.i||done?`<p style="text-align:center"><button class="tog" id="restart">Làm lại từ đầu</button></p>`:''}
+  </main>`;
+}
+
+function result(){
+  const Q=quiz,n=Q.list.length;
+  app.innerHTML=top(Q.title,Q.back)+`<main><p class="score">${Q.right}/${n}</p><p class="lead">${Q.right===n?'Làm đúng hết, mục này đã chắc.':Q.right>=n*0.6?'Khá rồi, ôn lại mấy câu sai là ổn.':'Nên đọc lại lý thuyết rồi làm lại.'}</p>
+  ${Q.wrong.length?`<h3>Câu làm sai</h3><ul>${Q.wrong.map(q=>`<li><b>${q.y}</b> (${q.t.jp}): đáp án ${ans(q).join(' và ')}. ${ans(q).map(a=>q.w[a-1]).join(' ')}</li>`).join('')}</ul>`:''}
+  <div class="fb good"><h3>Hết phần học thử</h3><p>Muốn học tiếp thì đăng ký tài khoản, rồi nhắn mình để được duyệt.</p><p><a href="index.html#app"><b>Đăng ký hoặc đăng nhập</b></a></p></div><div class="row2" style="margin-top:18px">${Q.wrong.length?`<button class="pri" id="redo">Làm lại câu sai</button>`:''}<button data-go="${Q.back}">${Q.back==='home'?'Về trang chính':'Về lý thuyết'}</button><button data-go="home">Về trang chính</button></div></main>`;
+}
+
+function route(){
+  const h=location.hash.slice(1)||'shikisai';
+  window.scrollTo(0,0);
+  if(quiz&&quiz.i>=quiz.list.length&&h!==quiz.key)quiz=null; /* rời bài đã xong thì lần sau làm mới */
+  if(h==='home'||h==='b1'){location.replace('index.html');return}
+  if(h==='chuyen')return transferView();
+  if(h==='nguon')return sourceView();
+  if(h==='review'){
+    if(!quiz||quiz.key!=='review'){const w=wrongs();if(!w.length&&!S.cur.review){location.hash='home';return}startQuiz(w,'review','Ôn câu làm sai','home')}
+    return quiz.i>=quiz.list.length?result():quizView();
+  }
+  const bm=h.match(/^b(\d+)$/);
+  if(bm){const s=SS.find(x=>x.n==bm[1]);if(!s||!isOpen(s)){location.hash='home';return}return sessionView(s)}
+  const m=h.match(/^([a-z0-9]+)(-quiz)?$/),t=m&&allT().find(x=>x.id===m[1]);
+  if(!t){location.hash='home';return}
+  if(!m[2])return theory(t);
+  if(!quiz||quiz.key!==h)startQuiz(t.qs.map(q=>({...q,t})),h,`Bài tập · ${t.jp}`,t.id);
+  return quiz.i>=quiz.list.length?result():quizView();
+}
+
+let taps=0,tapT=0;
+app.addEventListener('click',e=>{
+  const z=e.target.closest('img[data-zoom]');
+  if(z){const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${z.src}" alt="${z.alt}">`;d.onclick=()=>d.remove();document.body.append(d);return;}
+  if(canPv&&e.target.id==='pvtap'){const now=Date.now();taps=now-tapT<1500?taps+1:1;tapT=now;
+    if(taps>=5){taps=0;S.pv=!S.pv;save();quiz=null;home()}return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='pvoff'){S.pv=false;save();quiz=null;home();return}
+  if(b.dataset.go){const g=b.dataset.go;
+    if(location.hash.slice(1)===g)route();else location.hash=g;return}
+  if(b.dataset.pick&&quiz&&quiz.pick===null){const q=quiz.list[quiz.i];let p=+b.dataset.pick;
+    if(ans(q).length>1){const t=quiz.sel||[];quiz.sel=t.includes(p)?t.filter(x=>x!==p):[...t,p];
+      if(quiz.sel.length<ans(q).length){quizView();return}p=quiz.sel;quiz.sel=[]}
+    quiz.pick=p;
+    if(right(q,p))quiz.right++;else quiz.wrong.push(q);S.res[q.id]=right(q,p)?1:0;keep();quizView();
+    const fb=document.querySelector('.fb');if(fb)fb.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(b.id==='next'){quiz.i++;quiz.pick=null;quiz.sel=[];keep();route();return}
+  if(b.id==='restart'){delete S.cur[quiz.key];save();quiz=null;route();return}
+  if(b.id==='copy'){const t=document.getElementById('code');t.select();
+    const done=ok=>{document.getElementById('msg').textContent=ok?'Đã chép mã.':'Không tự chép được. Hãy giữ tay lên mã rồi chọn Sao chép.'};
+    Promise.resolve().then(()=>navigator.clipboard.writeText(t.value)).then(()=>done(true),()=>done(false));return}
+  if(b.id==='load'){const n=loadCode(document.getElementById('paste').value);
+    if(n>=0){quiz=null;document.getElementById('code').value=makeCode()}
+    document.getElementById('msg').textContent=n<0?'Mã không đúng. Hãy chép lại cả đoạn, bắt đầu bằng SK1.':`Đã nhập thêm ${n} câu.`;return}
+  if(b.id==='redo'){const w=quiz.wrong;startQuiz(w,quiz.key,quiz.title,quiz.back);quizView();window.scrollTo(0,0);return}
+  if(b.id==='vi'){S.vi=!S.vi;save();quizView()}
+});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
