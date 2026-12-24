@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chứng chỉ Việt Nhật</title>
-<meta name="claude:search" content="Trang chủ các app học chứng chỉ xây dựng Nhật cho người Việt. Ảnh lớn hai kỹ sư, bốn thẻ app; bấm app thì hiện cách đăng ký; có học thử, lịch thi, hai mục hướng dẫn bấm để mở, nút nổi để nhắn tin.">
+<title>Chứng chỉ Xây dựng Việt – Nhật</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b5fff">
-<link rel="icon" type="image/png" href="img/logo.png"><link rel="apple-touch-icon" href="img/logo.png">
+<link rel="icon" type="image/svg+xml" href="img/logo-moi.svg"><link rel="apple-touch-icon" href="img/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#0b1b3a;--phu:#51607a;--xanh:#0b5fff;--vang:#ffd21f;--nen:#f2f6fd;--vien:#dfe7f4;--side:max(16px,4vw,env(safe-area-inset-left,0px));interpolate-size:allow-keywords}
@@ -15,41 +14,12 @@ a{color:inherit;text-decoration:none}
 svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .w{max-width:1180px;margin-inline:auto;padding-inline:var(--side)}
-.nav{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:5;height:0}
-.nav>div>div{display:flex;align-items:center;gap:10px;height:60px;padding:0 8px 0 12px;background:#fff;border-radius:30px;box-shadow:0 6px 24px #0b1b3a29}
-.nav img{width:36px;height:36px;border-radius:11px}
-.nav b{flex:1;font-weight:700;font-size:16px;line-height:1.15}
 button.nut{border:0;font:inherit;font-weight:600;cursor:pointer}
 .nut{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:23px;font-weight:600;transition:transform .15s,background .15s}
 .nut:active{transform:scale(.97)}
 .xanh{background:var(--xanh);color:#fff}.xanh:hover{background:#0049d6}
 .vang{background:var(--vang);color:var(--ink)}.vang:hover{background:#ffdf5c}
 .trang{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--vien)}
-.hero{position:relative;overflow:hidden;background:var(--xanh);color:#fff;height:clamp(560px,50vw,700px)}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 30%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b5fff 0,#0b5fffb8 34%,#0b5fff00 60%)}
-.hero .w{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:40px}
-h1{font-weight:800;font-size:clamp(34px,4.5vw,58px);line-height:1.12;letter-spacing:-.025em;margin:0 0 16px;max-width:11.5em}
-h1 span{display:block;text-wrap:balance}
-.hero p{font-size:18px;line-height:1.5;margin:0 0 26px;max-width:23em}
-.hero .nut{min-height:56px;padding:0 28px;border-radius:28px;font-size:17px;font-weight:700}
-main{position:relative;z-index:2;margin-top:-34px;background:var(--nen);border-radius:34px 34px 0 0;padding-block:clamp(34px,5vw,60px) clamp(48px,7vw,84px)}
-h2{font-weight:700;font-size:clamp(25px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 20px}
-h2:not(#app):not(footer h2){margin-top:clamp(44px,6vw,76px)}
-.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
-.the{position:relative;display:flex;flex-direction:column;height:100%;background:#fff;border-radius:22px;padding:8px;box-shadow:0 1px 2px #0b1b3a14,0 10px 28px #0b1b3a12;transition:transform .2s,box-shadow .2s}
-a.the:hover{transform:translateY(-4px);box-shadow:0 18px 40px #0b1b3a26}
-a.the:active{transform:scale(.98)}
-.anh{overflow:hidden;border-radius:16px;aspect-ratio:1/1.02}
-.anh img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-a.the:hover img{transform:scale(1.05)}
-.chu{flex:1;display:flex;flex-direction:column;padding:14px 8px 8px}
-.chu strong{font-weight:700;font-size:19px;line-height:1.25;word-break:keep-all}
-.chu small{font-size:14.5px;line-height:1.4;color:var(--phu);margin:4px 0 14px;text-wrap:balance}
-.chu .nut{margin-top:auto;width:100%;padding:0 12px}
-.cho{background:#edf1f8;color:var(--phu)}
-.tt{position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:7px;background:#fff;border-radius:14px;padding:3px 11px 3px 9px;font-size:13px;font-weight:600}
-.tt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--d)}
 .mo{display:grid;gap:12px}
 details{background:#fff;border-radius:22px;box-shadow:0 1px 2px #0b1b3a14,0 10px 28px #0b1b3a12;overflow:hidden}
 details::details-content{height:0;overflow:clip;transition:height .3s,content-visibility .3s allow-discrete}
@@ -66,7 +36,7 @@ details[open] .dau{transform:rotate(45deg)}
 .o b{display:block;font-weight:600;font-size:17px;margin-bottom:3px}
 .o ol{margin:0;padding-left:1.25em}.o li{margin:5px 0}
 .hang{display:flex;flex-wrap:wrap;gap:10px}
-footer{background:var(--ink);color:#fff;padding-block:44px max(104px,env(safe-area-inset-bottom,0px))}
+footer{position:relative;z-index:3;margin-top:-34px;border-radius:34px 34px 0 0;background:linear-gradient(#ffffff0d 1px,#0000 1px) 0 0/100% 32px,linear-gradient(90deg,#ffffff0d 1px,#0000 1px) 0 0/32px 100%,var(--ink);color:#fff;padding-block:44px max(104px,env(safe-area-inset-bottom,0px))}
 footer .w{display:grid;grid-template-columns:1fr auto;gap:26px 48px;align-items:end}
 footer h2{margin:0 0 8px}
 footer p{margin:0;color:#c3cee3;max-width:52ch}
@@ -76,23 +46,23 @@ footer .trang{box-shadow:none}
 .noi svg{width:26px;height:26px}
 #bao{position:fixed;z-index:7;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border:2px solid #fff;border-radius:16px;padding:12px 18px}
 .ban{background:#fff;box-shadow:0 1px 2px #0b1b3a14,0 10px 28px #0b1b3a12;border-radius:22px;padding:clamp(18px,3vw,32px)}
-.lich{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.lt{background:#fff;box-shadow:0 1px 2px #0b1b3a14,0 10px 28px #0b1b3a12;border-radius:22px;padding:20px 22px}
-.lt h3{font-size:20px;font-weight:700;line-height:1.25;margin:0;word-break:keep-all}
-.lt .con{color:var(--xanh);font-weight:600;margin:4px 0 12px}
+.lich{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.lt{color:var(--ink)}.lt summary{padding-left:20px}
+.lt summary b{display:block;font-size:19px;font-weight:700;line-height:1.25;word-break:keep-all}
+.lt .con{display:block;font-size:15px;color:var(--xanh);font-weight:600;margin-top:3px}
+.lt .trong{padding-inline:20px;gap:14px}
 .lt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 18px;font-variant-numeric:tabular-nums}
 .lt dt{color:var(--phu)}.lt dd{margin:0;font-weight:600;text-align:right}
 .lt dt.dot{grid-column:1/-1;color:var(--ink);font-weight:600;border-top:1px solid var(--vien);padding-top:9px;margin-top:3px}
-.lt a,.ghi a{color:var(--xanh);text-decoration:underline;text-underline-offset:3px}
-.lt p:last-child{margin:12px 0 0;font-size:14.5px;color:var(--phu)}
-.ghi{color:var(--phu);font-size:14.5px;margin:14px 0 0}
+.lt p{margin:0;font-size:14.5px;color:var(--phu)}
+.ghi{color:#dbe7ff;font-size:14.5px;margin:14px 0 0}
 .ban{font-size:clamp(17px,1.7vw,20px);line-height:1.65}.ban p{margin:0 0 .8em;max-width:62ch}.ban p:last-child{margin:0}
 @media(prefers-reduced-motion:no-preference){
 @keyframes len{from{transform:translateY(26px)}}
 @keyframes gan{from{scale:1.07}}
 .hero .w>*{animation:len .7s cubic-bezier(.2,.8,.2,1) backwards}.hero .w>:nth-child(2){animation-delay:.12s}.hero .w>:nth-child(3){animation-delay:.24s}
 .hero>img{animation:gan 2.4s cubic-bezier(.2,.8,.2,1);transform-origin:80% 50%}
-@supports(animation-timeline:view()){.apps li,.lt,.mo details,.ban{animation:len linear backwards;animation-timeline:view();animation-range:entry 0 entry min(100%,240px)}}
+@supports(animation-timeline:view()){.apps li,details,.ban{animation:len linear backwards;animation-timeline:view();animation-range:entry 0 entry min(100%,240px)}}
 }
 .nhap{border:0;background:none;color:inherit;font:inherit;cursor:pointer;font-weight:600;padding:10px 12px;border-radius:20px;white-space:nowrap}.nhap:hover{color:var(--xanh)}
 .kinh{background:#0b5fffd9;color:#fff;box-shadow:inset 0 0 0 2px #fff}.kinh:hover{background:#0049d6}
@@ -118,53 +88,58 @@ button.nut:disabled{opacity:.55;cursor:default}
 .dong{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:len .3s cubic-bezier(.2,.8,.2,1)}}
 @media(max-width:900px){.apps{grid-template-columns:1fr 1fr}.anh{aspect-ratio:1.25}}
-@media(min-width:701px) and (max-width:900px){.hero>img{object-position:72% 30%}.hero p{max-width:17em}}
-@media(max-width:700px){
-.hero{height:auto;padding-bottom:62vw}
-.hero>img{inset:auto 0 0 0;height:88vw;object-position:92% 0;-webkit-mask-image:linear-gradient(#0000,#000 30%);mask-image:linear-gradient(#0000,#000 30%)}
-.hero::after{display:none}
-.hero .w{height:auto;padding-top:94px}
-.hero p{font-size:16px;margin-bottom:18px}
-.hero .nut{min-height:52px;padding:0 20px;font-size:16px}
-.lich{grid-template-columns:1fr}
-.nav b{font-size:14px}.nav .nut{padding:0 15px;font-size:15px}.nhap{padding:10px 6px;font-size:15px}
-.apps{gap:12px}.the{padding:6px;border-radius:20px}.anh{aspect-ratio:1/1.05;border-radius:15px}
-.tt{top:13px;left:13px}.chu{padding:12px 7px 7px}.chu strong{font-size:17px}.chu small{font-size:14px}
-.noi{width:60px;height:60px;padding:0}.noi span{display:none}
-footer .w{grid-template-columns:1fr}
-}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-</style></head><body>
-<div class="nav"><div class="w"><div><img src="img/logo.png" alt=""><b>Chứng chỉ Việt Nhật</b><button class="nhap" id="nutNhap">Đăng nhập</button><button class="nut xanh" id="nutKy">Đăng ký</button><button class="nut trang" id="nutToi" hidden></button></div></div></div>
-<header class="hero"><img src="img/nen.jpg" alt="" width="1344" height="756"><div class="w">
-<h1><span>Học đúng kiến thức.</span> <span>Vững bước ngành xây dựng.</span></h1>
-<p>App luyện thi chứng chỉ xây dựng Nhật Bản dành cho người Việt.</p>
-<div class="hang"><a class="nut vang" href="#app">Chọn app để học</a><a class="nut kinh" href="hoc-thu.html">Học thử</a></div></div></header>
-<main><div class="w">
-<h2 id="app">Bạn muốn học gì?</h2>
-<!-- Thêm app: chép một <li>. App chưa mở dùng <div class="the"> và nút class="nut cho". -->
+</style><link rel="stylesheet" href="trang-chu.css"></head><body>
+<header><div class="w bar">
+<a class="brand" href="#"><img src="img/logo-moi.svg" alt=""><b>Chứng chỉ Xây dựng<br><em>Việt – Nhật</em></b></a>
+<button class="nut xanh" id="nutNhap"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21v-2a8 6 0 0116 0v2zM16 7a4 4 0 11-8 0 4 4 0 118 0"/></svg>Đăng nhập</button><button class="nut trang" id="nutToi" hidden></button>
+<details id="menu"><summary aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></summary>
+<nav><button class="nut xanh" id="nutKy">Đăng ký</button><a href="#app">Ứng dụng học tập</a><a href="hoc-thu.html">Học thử</a><a href="#lich-thi">Lịch thi chứng chỉ</a><a href="#thi">Hướng dẫn thi</a><a href="#dang-ky">Hướng dẫn đăng ký thi</a><a href="#huong-dan">Mới vào? Xem ở đây</a><a href="#gioi-thieu">Vì sao mình làm trang này</a><a href="#lien-he">Cộng đồng và liên hệ</a></nav></details></div></header>
+<div class="hero"><div class="w"><h1>Học đúng kiến thức.<br>Vững bước<br><em>ngành xây dựng.</em></h1>
+<p>Ôn thi chứng chỉ xây dựng Nhật bằng tiếng Việt</p>
+<a href="hoc-thu.html">Học thử ›</a></div>
+<svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#94ccff" opacity=".8" d="M0 0Q250 180 650 75Q1000 120 1200 0V100H0Z"/><path fill="#eff6ff" d="M0 84C370 -15 870 155 1200 27V102H0Z"/></svg></div>
+<main>
+<section class="khoi k-app"><div class="w">
+<h2 id="app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Ứng dụng học tập</h2><p class="intro">Bộ ứng dụng hỗ trợ học và ôn thi chứng chỉ xây dựng tại Nhật Bản.</p>
+<!-- Thêm app: chép một <li>. App chưa mở dùng data-cho thay cho data-app và nút class="nut cho". -->
 <ul class="apps">
-<li><a class="the" href="https://chungchivietnhat.github.io/sekokan/" data-app="seko2"><span class="anh"><img src="img/seko2.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#12a150">Mở chủ đề 1</span><span class="chu"><strong lang="ja">2級建築<wbr>施工管理</strong><small>Quản lý thi công xây dựng cấp 2</small><span class="nut xanh">Vào học</span></span></a></li>
-<li><a class="the" href="https://chungchivietnhat.github.io/hoc-bim/" data-app="bim2"><span class="anh"><img src="img/bim2.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#12a150">Đang mở</span><span class="chu"><strong lang="ja">BIM 2級</strong><small>Lý thuyết BIM cấp 2, có thi thử</small><span class="nut xanh">Vào học</span></span></a></li>
-<li><div class="the"><span class="anh"><img src="img/kenchikushi2.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#94a3b8">Sắp có</span><span class="chu"><strong lang="ja">2級建築士</strong><small>Kiến trúc sư cấp 2</small><span class="nut cho">Chưa mở</span></span></div></li>
-<li><div class="the"><span class="anh"><img src="img/seko1.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#94a3b8">Sắp có</span><span class="chu"><strong lang="ja">1級建築<wbr>施工管理</strong><small>Quản lý thi công xây dựng cấp 1</small><span class="nut cho">Chưa mở</span></span></div></li>
+<li><a class="the" href="sekokan/" data-app="seko2"><span class="anh"><img src="img/jp1.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#12a150">Mở chủ đề 1</span><span class="chu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17v-3a9 9 0 0118 0v3M2 17h20v3H2zM10 10V4h4v6"/></svg><strong lang="ja">2級建築施工管理</strong><small>Quản lý thi công xây dựng cấp 2</small><span class="nut xanh">Vào học</span></span></a></li>
+<li><a class="the" href="hoc-bim/" data-app="bim2"><span class="anh"><img src="img/jp2.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#12a150">Mở chương 1</span><span class="chu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg><strong lang="ja">BIM 2級</strong><small>Lý thuyết BIM cấp 2</small><span class="nut xanh">Vào học</span></span></a></li>
+<li><a class="the" href="#app" role="button" data-cho><span class="anh"><img src="img/jp3.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#94a3b8">Dự kiến ra mắt</span><span class="chu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7"/></svg><strong lang="ja">2級建築士</strong><small>Kiến trúc sư cấp 2</small><span class="nut cho">Chưa mở</span></span></a></li>
+<li><a class="the" href="#app" role="button" data-cho><span class="anh"><img src="img/jp4.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#94a3b8">Dự kiến ra mắt</span><span class="chu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V3h14v19zM9 8h1m4 0h1m-6 5h1m4 0h1m-6 5h1m4 0h1"/></svg><strong lang="ja">1級建築施工管理</strong><small>Quản lý thi công xây dựng cấp 1</small><span class="nut cho">Chưa mở</span></span></a></li>
 </ul>
 
-<h2 id="lich-thi">Lịch thi</h2>
+</div></section>
+<section class="khoi k-lich"><div class="w">
+<h2 id="lich-thi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 2v6m10-6v6M3 11h18M8 16h2m4 0h2"/></svg>Lịch thi chứng chỉ</h2>
 <!-- data-moc: ngày=việc, trang tự tính còn bao nhiêu ngày đến mốc gần nhất. Mỗi năm cập nhật một lần khi có lịch mới. -->
 <div class="lich">
-<section class="lt"><h3 lang="ja">2級建築<wbr>施工管理</h3><p class="con" data-moc="2027-02-05=mở nộp hồ sơ đợt 1|2027-02-26=hết hạn nộp hồ sơ đợt 1|2027-06-13=thi đợt 1|2027-06-29=mở nộp hồ sơ đợt 2 qua mạng|2027-07-27=hết hạn nộp hồ sơ đợt 2|2027-11-14=thi đợt 2"></p>
-<dl><dt class="dot">Đợt 1 (chỉ vòng 1)</dt><dt>Nộp hồ sơ</dt><dd>5/2 – 26/2/2027</dd><dt>Ngày thi</dt><dd>13/6/2027</dd><dt class="dot">Đợt 2 (vòng 1 và vòng 2)</dt><dt>Nộp hồ sơ</dt><dd>13/7 – 27/7/2027</dd><dt>Ngày thi</dt><dd>14/11/2027</dd></dl><p>Đợt 2 nộp qua mạng được từ 29/6.</p></section>
-<section class="lt"><h3 lang="ja">1級建築<wbr>施工管理</h3><p class="con" data-moc="2027-02-12=mở nộp hồ sơ|2027-02-26=hết hạn nộp hồ sơ|2027-04-06=hết hạn nộp nếu chỉ thi vòng 1|2027-07-18=thi vòng 1|2027-10-17=thi vòng 2"></p>
-<dl><dt>Nộp hồ sơ</dt><dd>12/2 – 26/2/2027</dd><dt>Thi vòng 1</dt><dd>18/7/2027</dd><dt>Thi vòng 2</dt><dd>17/10/2027</dd></dl><p>Chỉ thi vòng 1 thì nộp được đến 6/4.</p></section>
-<section class="lt"><h3 lang="ja">BIM 2級</h3><p class="con" data-moc="2027-03-15=hết hạn đăng ký của năm nay|2027-03-31=hết đợt thi của năm nay"></p>
-<dl><dt>Đăng ký</dt><dd>đến 15/3/2027</dd><dt>Ngày thi</dt><dd>tự chọn, đến 31/3/2027</dd></dl><p>Thi trên máy tại trung tâm. Lịch năm sau chưa có trên trang chính thức.</p></section>
-<section class="lt"><h3 lang="ja">2級建築士</h3><p class="con">Chưa có lịch 2027</p>
-<dl><dt class="dot">Năm 2026 để tham khảo</dt><dt>Nộp hồ sơ</dt><dd>1/4 – 14/4</dd><dt>Thi lý thuyết</dt><dd>5/7</dd><dt>Thi vẽ</dt><dd>13/9</dd></dl></section>
+<details class="lt"><summary><time>13/06/2027</time><span><b lang="ja">2級建築施工管理</b><small class="con" data-moc="2027-02-05=mở nộp hồ sơ đợt 1|2027-02-26=hết hạn nộp hồ sơ đợt 1|2027-06-13=thi đợt 1|2027-06-29=mở nộp hồ sơ đợt 2 qua mạng|2027-07-27=hết hạn nộp hồ sơ đợt 2|2027-11-14=thi đợt 2"></small></span><svg class="dau" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary>
+<div class="trong"><dl><dt class="dot">Đợt 1 (chỉ vòng 1)</dt><dt>Nộp hồ sơ</dt><dd>5/2 – 26/2/2027</dd><dt>Ngày thi</dt><dd>13/6/2027</dd><dt class="dot">Đợt 2 (vòng 1 và vòng 2)</dt><dt>Nộp hồ sơ</dt><dd>13/7 – 27/7/2027</dd><dt>Ngày thi</dt><dd>14/11/2027</dd></dl><p>Đợt 2 nộp qua mạng được từ 29/6.</p><a class="nut trang" href="https://www.mlit.go.jp/report/press/content/002050476.pdf" target="_blank" rel="noopener">Bộ Giao thông Nhật ↗</a></div></details>
+<details class="lt"><summary><time>18/07/2027</time><span><b lang="ja">1級建築施工管理</b><small class="con" data-moc="2027-02-12=mở nộp hồ sơ|2027-02-26=hết hạn nộp hồ sơ|2027-04-06=hết hạn nộp nếu chỉ thi vòng 1|2027-07-18=thi vòng 1|2027-10-17=thi vòng 2"></small></span><svg class="dau" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary>
+<div class="trong"><dl><dt>Nộp hồ sơ</dt><dd>12/2 – 26/2/2027</dd><dt>Thi vòng 1</dt><dd>18/7/2027</dd><dt>Thi vòng 2</dt><dd>17/10/2027</dd></dl><p>Chỉ thi vòng 1 thì nộp được đến 6/4.</p><a class="nut trang" href="https://www.mlit.go.jp/report/press/content/002050476.pdf" target="_blank" rel="noopener">Bộ Giao thông Nhật ↗</a></div></details>
+<details class="lt"><summary><time>Đến 31/03/2027</time><span><b lang="ja">BIM 2級</b><small class="con" data-moc="2027-03-15=hết hạn đăng ký của năm nay|2027-03-31=hết đợt thi của năm nay"></small></span><svg class="dau" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary>
+<div class="trong"><dl><dt>Đăng ký</dt><dd>đến 15/3/2027</dd><dt>Ngày thi</dt><dd>tự chọn, đến 31/3/2027</dd></dl><p>Thi trên máy tại trung tâm. Lịch năm sau chưa có trên trang chính thức.</p><a class="nut trang" href="https://acsp.jp/bim/" target="_blank" rel="noopener">Xem trang chính thức (ACSP)</a></div></details>
+<details class="lt"><summary><time>05/07/2026*</time><span><b lang="ja">2級建築士</b><small class="con">Chưa có lịch 2027</small></span><svg class="dau" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary>
+<div class="trong"><dl><dt class="dot">Năm 2026 để tham khảo</dt><dt>Nộp hồ sơ</dt><dd>1/4 – 14/4</dd><dt>Thi lý thuyết</dt><dd>5/7</dd><dt>Thi vẽ</dt><dd>13/9</dd></dl><a class="nut trang" href="https://www.jaeic.or.jp/shiken/2k/" target="_blank" rel="noopener">Xem trang chính thức (JAEIC)</a></div></details>
 </div>
-<p class="ghi">Xem ngày 23/12/2026 tại: <a href="https://www.mlit.go.jp/report/press/content/002050476.pdf" target="_blank" rel="noopener">Bộ Giao thông Nhật</a>, <a href="https://acsp.jp/bim/" target="_blank" rel="noopener">ACSP</a>, <a href="https://www.jaeic.or.jp/shiken/2k/" target="_blank" rel="noopener">JAEIC</a>. Trước khi nộp hồ sơ, hãy kiểm tra lại trên trang chính thức.</p>
+<p class="ghi">* Kiến trúc sư dùng lịch tham khảo năm 2026. Lịch xem ngày 23/12/2026. Trước khi nộp hồ sơ, hãy kiểm tra lại trên trang chính thức.</p>
 
-<h2 id="huong-dan">Mới vào? Xem ở đây</h2>
+</div></section>
+<section class="khoi k-hd"><div class="w">
+<div class="mo guide"><details id="thi"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg><span>Hướng dẫn thi</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div class="trong">
+<article><b lang="ja">2級建築施工管理</b><p>Có hai vòng. Vòng 1 (第一次検定) thi trắc nghiệm. Nếu chỉ thi vòng này, bạn cần đủ 17 tuổi trở lên trong năm tài khóa tổ chức thi. Vòng 2 (第二次検定) có câu tự luận và trắc nghiệm. Ví dụ, theo điều kiện mới, một diện dự thi yêu cầu ít nhất 3 năm kinh nghiệm thực tế (実務経験) sau khi đỗ vòng 1 cấp 2.</p><a href="https://www.fcip-shiken.jp/ken2/">Xem điều kiện chính thức ↗</a> · <a href="https://www.fcip-shiken.jp/about/">Đề thi FCIP</a></article>
+<article><b lang="ja">BIM 2級</b><p>ACSP không giới hạn đối tượng dự thi (受験資格). Thí sinh cá nhân làm một bài lý thuyết trên máy tính (CBT) tại điểm thi, thời gian 60 phút.</p><a href="https://acsp.jp/bim/">Xem điều kiện chính thức ↗</a></article>
+<article><b lang="ja">2級建築士</b><p>Thi lý thuyết (学科) dạng trắc nghiệm và vẽ thiết kế (設計製図). Có thể dự thi theo diện tốt nghiệp đã học đủ môn quy định (指定科目). Nếu không có học vấn chuyên ngành kiến trúc, có diện yêu cầu ít nhất 7 năm kinh nghiệm phù hợp.</p><a href="https://www.jaeic.or.jp/shiken/2k/exam-qualifi-2kmk/">Xem điều kiện chính thức ↗</a> · <a href="https://www.jaeic.or.jp/shiken/2k/">Kỳ thi JAEIC</a></article>
+<article><b lang="ja">1級建築施工管理</b><p>Có hai vòng. Vòng 1 (第一次検定) thi trắc nghiệm. Nếu chỉ thi vòng này, bạn cần đủ 19 tuổi trở lên trong năm tài khóa tổ chức thi. Vòng 2 (第二次検定) có câu tự luận và trắc nghiệm. Ví dụ, theo điều kiện mới, một diện dự thi yêu cầu ít nhất 5 năm kinh nghiệm thực tế (実務経験) sau khi đỗ vòng 1 cấp 1.</p><a href="https://www.fcip-shiken.jp/ken1/">Xem điều kiện chính thức ↗</a> · <a href="https://www.fcip-shiken.jp/about/">Đề thi FCIP</a></article>
+<strong>Hãy kiểm tra lại hướng dẫn chính thức của năm bạn dự thi trước khi nộp hồ sơ.</strong></div></details>
+<details id="dang-ky"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 4H3v17h15v-6M9 16l1-4 10-10 3 3-10 10z"/></svg><span>Hướng dẫn đăng ký thi</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><div class="trong">
+<article><b lang="ja">2級建築施工管理</b><p>Trên trang FCIP cấp 2, chọn đợt thi (前期 hoặc 後期), chọn 第一次検定のみ nếu chỉ thi vòng 1. Chuẩn bị ảnh chân dung và mã cư trú 11 số (住民票コード), điền đơn trực tuyến và kiểm tra trước khi gửi. Nếu thi vòng 2, xem đúng diện mới hoặc cũ để chuẩn bị chứng nhận kinh nghiệm và chọn cách nộp.</p><a href="https://entry.fcip-shiken.jp/examination/newTop?grade=2&amp;qualifying=1&amp;testPeriodClass=1">Xem thủ tục chính thức ↗</a> · <a href="https://www.fcip-shiken.jp/ken2/">Các diện dự thi</a></article>
+<article><b lang="ja">BIM 2級</b><p>Đăng ký マイページ bằng email, mở liên kết xác nhận rồi chọn BIM 2級. Đặt lịch, thanh toán và kiểm tra địa điểm trong email. Cấp 2 không phát phiếu dự thi (受験票). Giấy tờ tùy thân cần mang theo chưa xác minh, hãy xem email hướng dẫn.</p><a href="https://acsp.jp/bim/application.html">Xem thủ tục chính thức ↗</a></article>
+<article><b lang="ja">2級建築士</b><p>Lần đầu đăng ký, chuẩn bị ảnh điện tử và giấy chứng nhận môn học, tốt nghiệp hoặc bản kê và xác nhận kinh nghiệm (実務経歴書・実務経歴証明書) tùy diện. Khai trực tuyến trên JAEIC rồi gửi hồ sơ học vấn hoặc kinh nghiệm bằng thư bảo đảm đơn giản (簡易書留) đến địa chỉ trong hướng dẫn.</p><a href="https://www.jaeic.or.jp/shiken/2k/docs-first-app.html">Xem thủ tục chính thức ↗</a> · <a href="https://www.jaeic.or.jp/shiken/2k/">Kỳ thi JAEIC</a></article>
+<article><b lang="ja">1級建築施工管理</b><p>Trên trang FCIP cấp 1, chọn 第一次検定のみ nếu chỉ thi vòng 1. Chuẩn bị ảnh chân dung và mã cư trú 11 số (住民票コード), điền đơn trực tuyến và kiểm tra trước khi gửi. Nếu thi vòng 2, xem đúng diện mới hoặc cũ để chuẩn bị chứng nhận kinh nghiệm và chọn cách nộp.</p><a href="https://entry.fcip-shiken.jp/examination/newTop?grade=1&amp;qualifying=1">Xem thủ tục chính thức ↗</a> · <a href="https://www.fcip-shiken.jp/ken1/">Các diện dự thi</a></article>
+<strong>Hãy kiểm tra lại hướng dẫn chính thức của năm bạn dự thi trước khi nộp hồ sơ.</strong></div></details></div><h2 id="huong-dan">Mới vào? Xem ở đây</h2>
 <div class="mo">
 <details><summary><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c3 3 9 3 12 0v-4.5M22 9v6"/></svg></span><span>Cách vào học</span><svg class="dau" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary>
 <div class="trong"><div class="cot">
@@ -180,13 +155,16 @@ footer .w{grid-template-columns:1fr}
 <div class="hang"><a class="nut trang" data-l="videoManHinh"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Xem video</a></div></div></details>
 </div>
 
+</div></section>
+<section class="khoi k-gt"><div class="w">
 <h2 id="gioi-thieu">Vì sao mình làm trang này</h2>
 <!-- Lời giới thiệu: chủ trang tự sửa. -->
 <div class="ban"><p>Mình là người Việt, đang làm việc trong ngành xây dựng ở Nhật. Tự học thi bằng tiếng Nhật rất mất thời gian: nhiều từ chuyên môn khó, tài liệu tiếng Việt lại ít.</p><p>Vì vậy mình gom những gì đã học thành các app này, để bạn học dễ hiểu hơn.</p></div>
-</div></main>
-<footer><div class="w"><div><h2>Cần giúp? Nhắn mình nhé.</h2><p>Duyệt tài khoản, báo nội dung sai hoặc góp ý app mới.</p></div>
-<div class="hang"><a class="nut vang" data-l="nhan">Nhắn cho mình</a><a class="nut trang" data-l="nhom">Vào nhóm học</a></div>
-<p class="nho">© 2026 Chứng chỉ Việt Nhật. Trang do cá nhân làm, không thuộc đơn vị tổ chức thi nào. Ảnh chỉ để minh họa.</p></div></footer>
+</div></section>
+</main>
+<footer id="lien-he"><div class="w"><div><h2>Cộng đồng và liên hệ</h2><p>Duyệt tài khoản, báo nội dung sai hoặc góp ý app mới.</p></div>
+<div class="hang"><a class="nut vang" data-l="nhan">Nhắn tin liên hệ</a><a class="nut trang" data-l="nhom">Vào nhóm cộng đồng</a></div>
+<p class="nho"><span class="brand"><img src="img/logo-moi.svg" alt=""><b>Chứng chỉ Xây dựng<br><em>Việt – Nhật</em></b></span> © 2026. Trang do cá nhân làm, không thuộc đơn vị tổ chức thi nào. Ảnh chỉ để minh họa.</p></div></footer>
 <a class="nut noi xanh" data-l="nhan" aria-label="Nhắn mình"><svg viewBox="0 0 24 24"><path d="M21 12a8.500 8 0 0 1-12.500 7L3 21l1.800-5A8.500 8 0 1 1 21 12z"/><path d="M8.500 12h.01M12 12h.01M15.500 12h.01" stroke-width="3"/></svg><span>Nhắn mình</span></a>
 <dialog id="hop" aria-labelledby="hopTen"><img id="hopAnh" alt=""><button class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <div><h3 id="hopTen" lang="ja"></h3><p class="mota" id="hopMo"></p><div id="hopTrong"></div><p class="bao" id="hopBao" role="status"></p></div></dialog>
@@ -212,12 +190,25 @@ const LINK={
   videoHoc:'',      // video cách vào học
   videoManHinh:''   // video đưa app ra màn hình chính
 };
+const menu=document.getElementById('menu');
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}
+ if(e.key===' '&&e.target.matches('[data-cho]')){e.preventDefault();e.target.click()}
+});
+document.addEventListener('click',e=>{
+ if(!menu.contains(e.target)||e.target.closest('nav')){
+   const link=e.target.closest('nav a[href^="#"]');
+   if(link){const dest=document.querySelector(link.hash);if(dest.matches('details'))dest.open=true}
+   menu.open=false;
+ }
+});
 const bao=document.getElementById('bao');let t;
 for(const a of document.querySelectorAll('[data-l]')){
   const u=LINK[a.dataset.l];
   a.href=u||'#';
+  if(!u&&a.dataset.l.startsWith('video'))a.hidden=true; // chưa có video thì ẩn nút
   if(u){a.target='_blank';a.rel='noopener'}
-  else a.onclick=e=>{e.preventDefault();bao.textContent='Nút này chưa gắn link.';bao.hidden=false;clearTimeout(t);t=setTimeout(()=>{bao.hidden=true},2500)};
+  else a.onclick=e=>{e.preventDefault();(document.querySelector('dialog[open]')||document.body).append(bao);bao.textContent='Nút này chưa gắn link.';bao.hidden=false;clearTimeout(t);t=setTimeout(()=>{bao.hidden=true},2500)};
 }
 const homNay=new Date(new Date().toLocaleDateString('sv',{timeZone:'Asia/Tokyo'}));
 for(const p of document.querySelectorAll('[data-moc]')){
@@ -239,11 +230,11 @@ const theApp=document.querySelectorAll('[data-app]');
 for(const the of theApp){
   const tt=the.querySelector('.tt'),nut=the.querySelector('.nut');
   the.goc=[tt.textContent,tt.style.getPropertyValue('--d'),nut.textContent];
-  the.onclick=e=>{e.preventDefault();if(user&&K.trangThai(toi,the.dataset.app)==='mo')vao(the);else moHop(the)};
+  the.onclick=e=>{e.preventDefault();if(chu||user&&K.trangThai(toi,the.dataset.app)==='mo')vao(the);else moHop(the)};
 }
 function veThe(){
   for(const the of theApp){
-    const [a,b,c]=user&&NHAN[K.trangThai(toi,the.dataset.app)]||the.goc,tt=the.querySelector('.tt');
+    const [a,b,c]=chu?['Bản đầy đủ','#12a150','Vào học']:user&&NHAN[K.trangThai(toi,the.dataset.app)]||the.goc,tt=the.querySelector('.tt');
     tt.textContent=a;tt.style.setProperty('--d',b);the.querySelector('.nut').textContent=c;
   }
 }
@@ -266,6 +257,18 @@ function moHop(the){
   $('hopTrong').replaceChildren(...ds);
   if(!hop.open)hop.showModal();
 }
+// ---- App chưa mở: mời vào nhóm ----
+for(const the of document.querySelectorAll('[data-cho]'))the.onclick=e=>{
+  e.preventDefault();
+  $('hopAnh').src=the.querySelector('img').src;
+  $('hopTen').textContent=the.querySelector('strong').textContent;
+  $('hopMo').textContent=the.querySelector('small').textContent;
+  $('hopBao').textContent='';
+  const goc=document.querySelector('footer [data-l=nhom]'),nhom=goc.cloneNode();
+  nhom.className='nut xanh';nhom.textContent='Vào nhóm để nhận tin';nhom.onclick=goc.onclick;
+  $('hopTrong').replaceChildren(tao('p','','App này đang hoàn thiện, chưa vào học được. Vào nhóm để biết ngay khi app mở.'),nhom);
+  hop.showModal();
+};
 const cuaToi=()=>K.F.doc(K.db,'nguoidung',user.uid);
 async function xin(id,nut){
   nut.disabled=true;
@@ -273,10 +276,10 @@ async function xin(id,nut){
   catch(e){nut.disabled=false;$('hopBao').textContent=K.loi(e)}
 }
 async function vao(the){
-  const a=K.APP[the.dataset.app];
-  if(a.khoa)try{localStorage.setItem(a.luu,(await K.F.getDoc(K.F.doc(K.db,'khoa',a.khoa))).data().pass)}
+  const a=K.APP[the.dataset.app],full=chu; // chủ trang vào bản đầy đủ ở thư mục chu/
+  if(a.khoa)try{localStorage.setItem(a.luu+(full?'-chu':''),(await K.F.getDoc(K.F.doc(K.db,'khoa',full?'chu':a.khoa))).data().pass)}
   catch(e){await docToi().catch(()=>{});moHop(the);$('hopBao').textContent=K.loi(e);return}
-  location.href=the.href;
+  location.href=the.href+(full?'chu/':'');
 }
 async function docToi(){
   const u=user,d=(await K.F.getDoc(cuaToi())).data()||{};
@@ -314,7 +317,7 @@ $('f').onsubmit=ev=>{ev.preventDefault();if(!sanSang)return;const e=email();
 $('quen').onclick=()=>{if(!sanSang)return;const e=email();if(!e)return;
   if(!$('u').value.includes('@'))return noi('Tên tự đặt không lấy lại được mật khẩu. Hãy nhắn mình.');
   lam(()=>K.A.sendPasswordResetEmail(K.auth,e),'Nếu email đã đăng ký, bạn sẽ nhận được thư đặt lại mật khẩu.')};
-$('ra').onclick=()=>lam(async()=>{await K.A.signOut(K.auth);for(const a of Object.values(K.APP))if(a.luu)localStorage.removeItem(a.luu);tk.close()});
+$('ra').onclick=()=>lam(async()=>{await K.A.signOut(K.auth);for(const a of Object.values(K.APP))if(a.luu)for(const d of ['','-chu'])localStorage.removeItem(a.luu+d);localStorage.removeItem('sk2-khoa-chu');tk.close()});
 
 try{K=await import('./tai-khoan.js')}
 catch(e){noi('Chưa tải được phần đăng nhập. Hãy kiểm tra mạng rồi tải lại trang.')}
@@ -331,9 +334,11 @@ if(K){
       const moi=!(await K.F.getDoc(cuaToi())).exists();
       await K.F.setDoc(cuaToi(),{ten:K.tenCua(u),lanCuoi:K.F.serverTimestamp(),...(moi&&{xin:{}})},{merge:true});
       await docToi();
-      if(user===u)chu=(await K.F.getDoc(K.F.doc(K.db,'quantri',u.uid))).exists();
+      const la=(await K.F.getDoc(K.F.doc(K.db,'quantri',u.uid))).exists();
+      if(user===u){chu=la;veThe()}
     }catch(e){if(dangXem)$('hopBao').textContent=K.loi(e)}
   });
 }
 </script>
 </body></html>
+

@@ -1,0 +1,135 @@
+:root{--xanh:#075bc8;--side:4vw;--line:#c9dffc;--shadow:0 5px 16px #1053ab17}
+body{background:#eff6ff;color:#081d42;overflow-x:visible}
+.w{max-width:1220px}
+.nut{white-space:nowrap;border-radius:12px}
+header{background:linear-gradient(110deg,white 45%,#e0efff);position:relative;z-index:5;box-shadow:var(--shadow)}
+.bar,.brand,h2{display:flex;align-items:center;gap:14px}
+.bar{padding-block:10px}
+.brand{margin-right:auto;font-size:clamp(17px,2.2vw,27px);line-height:1.16;letter-spacing:-.04em}
+.brand img{width:84px}
+em{color:#ca091d;font-style:normal}
+#nutToi{max-width:28%}
+#nutToi span{overflow:hidden;text-overflow:ellipsis}
+#menu{background:none;box-shadow:none;border-radius:8px}
+#menu summary{padding:11px;color:#063f90}
+#menu svg{width:26px;height:26px}
+#menu::details-content{overflow:visible;transition:none}
+#menu nav{position:absolute;right:max(4vw,50% - 500px);top:95%;display:grid;background:white;padding:12px;border-radius:15px;box-shadow:0 10px 36px #1236;max-height:75vh;overflow:auto}
+nav a{padding:9px 12px;font-weight:600}
+nav a:hover,summary:hover{background:#eaf4ff}
+summary:focus-visible{outline-offset:-4px}
+.hero{position:relative;background:radial-gradient(ellipse 35% 55% at 23% 55%,#ffffffed, #ffffffa3 58%,transparent),url(img/jp0.jpg) center/cover;height:clamp(275px,30vw,490px)}
+.hero .w{height:100%;display:flex;flex-direction:column;align-items:start;justify-content:center}
+h1,h2{font-weight:800;letter-spacing:-.04em;margin:0;line-height:1.15}
+h1{text-shadow:0 0 12px white,0 1px 3px white;font-size:clamp(29px,3.44vw,52px)}
+h1 em{position:relative;font-style:italic}
+h1 em:after{content:"";position:absolute;bottom:-8px;left:35%;width:73%;height:7px;border-top:3px solid;border-radius:50%;transform:rotate(-4deg)}
+.hero p{font-weight:600;border-left:4px solid var(--xanh);padding-left:9px;font-size:clamp(14px,1.4vw,20px);margin:22px 0 12px}
+.hero a{color:white;background:var(--xanh);font-weight:700;padding:7px 17px;border-radius:10px;z-index:1}
+.wave{position:absolute;bottom:-1px;width:100%;height:22%;stroke:none;pointer-events:none}
+main{position:relative;isolation:isolate}
+main:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background:url(img/ve-mat-dung.svg) left -240px top 470px/760px auto no-repeat}
+.khoi{margin-bottom:24px}
+h2{font-size:clamp(22px,2.8vw,35px);margin-bottom:15px}
+#app{justify-content:center;margin:3px auto 9px}
+#app svg{width:1.1em;height:1.1em;color:#147af5}
+.intro{text-align:center;margin:0 auto 20px}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;margin:0;padding:0;gap:18px}
+.the,.k-lich .w,.mo details,.ban{background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:17px;overflow:hidden}
+.the{display:flex;position:relative;flex-direction:column;height:100%}
+.the:hover{border-color:#378bf8}
+.anh{aspect-ratio:3.1}
+.anh img{width:100%;height:100%;display:block;object-fit:cover}
+.tt{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;color:white;background:color-mix(in srgb,var(--d),black 32%);padding:4px 11px;border-radius:25px;font-size:13px;font-weight:700}
+.tt:before{content:"";width:8px;height:8px;border-radius:50%;background:white}
+.chu{display:grid;grid-template-columns:auto 1fr auto;align-content:center;align-items:center;gap:3px 10px;padding:14px;flex:1;background:linear-gradient(white,#f4f9ff)}
+.chu svg{grid-row:1/3;width:42px;height:42px;background:linear-gradient(145deg,#53acff,#0758d6);border-radius:50%;color:white;padding:9px}
+.chu strong{font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:800}
+.chu small{grid-column:2;line-height:1.35;font-size:14px}
+.chu .nut{grid-column:3;grid-row:1/3;font-size:14px;min-height:38px;padding:0 14px}
+.cho{background:#536e94;color:white}
+.chu .nut:after{content:"›";font-size:20px}
+.k-lich .w{width:min(92%,calc(1220px - 8vw));padding:0}
+#lich-thi{background:linear-gradient(115deg,#064caa,#1174df 65%,#b7dcff);color:white;padding:13px 22px;font-size:23px;margin:0}
+.lich{display:block;padding:8px 12px}
+.lt{box-shadow:none;border-radius:10px;position:relative;overflow:visible}
+.lt:nth-child(even){background:#f0f6ff}
+.lt summary{padding:13px;gap:16px}
+.lt summary:before{content:"";width:10px;height:10px;border:3px solid #2183ff;border-radius:50%;background:white;z-index:1}
+.lt:not(:last-child):after{content:"";position:absolute;background:#81baff;width:2px;left:20px;top:24px;height:100%;pointer-events:none}
+.lt time{font-size:15px;width:144px;color:#074fa7}
+.lt summary span{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lt .con{background:#e2efff;padding:5px 10px;border-radius:12px;color:#164782;font-size:14px;margin:0;font-weight:500}
+.lt .trong{padding-left:45px}
+.ghi{margin:0;padding:8px 20px 15px;color:#455775;font-size:13px}
+.guide{margin-bottom:32px}
+.guide summary svg:first-child{color:var(--xanh)}
+.guide details[open] summary svg:last-child{transform:rotate(180deg)}
+.guide .trong{padding:18px}
+article{border-top:1px solid var(--line);padding-top:12px}
+article p{margin:6px 0}
+article a{color:#064faa;text-decoration:underline}
+summary>.ic{width:36px;height:36px;border-radius:11px}
+footer{margin-top:38px;background:linear-gradient(90deg,#042e68fa,#04387a99),url(img/jp0.jpg) center bottom/cover;border-radius:50% 50% 0 0/32px 32px 0 0;padding:62px 0 80px}
+footer p,footer em{color:white}
+footer .brand{margin-bottom:13px;font-size:17px}
+footer .brand img{width:55px}
+footer .hang{justify-content:center}
+footer .vang,.noi,.noi:hover{background:#c51023;color:white}
+.noi{width:56px;height:56px;padding:0;border-radius:50%}
+.noi span{display:none}
+@media(max-width:950px){
+.chu{padding:10px;gap:5px}
+.chu svg{width:32px;height:32px;padding:6px}
+.chu .nut{font-size:13px;padding:0 9px}
+.chu small{font-size:12px}
+.lt summary span{display:block}.lt .con{background:none;padding:3px 0 0}
+footer .w{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+.bar{gap:5px;padding-block:7px}
+.brand{font-size:14px;gap:6px}
+.brand img{width:45px}
+#nutNhap,#nutToi{padding:0 9px;font-size:12px;min-height:36px;gap:4px}
+#nutNhap svg{width:16px}
+#menu summary{padding:8px}
+#menu svg{width:21px}
+.hero{height:clamp(290px,68vw,350px);background:radial-gradient(ellipse 72% 47% at 22% 43%,#fffffff2,#ffffffa1 59%,transparent),linear-gradient(#98cfff 0%,#a4d4ff 31%,transparent 51%),url(img/jp0.jpg) 72% bottom/auto 70% no-repeat,#a4d4ff}
+.hero:before{content:"";position:absolute;inset:0;background:url(img/jp0.jpg) left top/112% auto no-repeat;mask-image:radial-gradient(ellipse 50% 19% at 0 0,black 33%,transparent)}
+.hero .w{position:relative;justify-content:start;padding-top:48px}
+h1{font-size:clamp(23px,5.8vw,32px)}
+.hero p{font-size:12px;margin:18px 0 10px;padding-left:5px}
+.hero a{font-size:13px}
+.wave{height:12%}
+.intro{font-size:13px;max-width:32ch;margin-bottom:13px}
+.apps{gap:10px}
+.the{border-radius:13px}
+.anh{aspect-ratio:1.42}
+.anh img{object-position:63% center}
+.apps li:first-child img{object-position:85% center}
+.tt{top:auto;bottom:0;left:7px;font-size:10px;padding:3px 7px;gap:4px}
+.anh{position:relative}
+.the{display:grid;grid-template-rows:auto 1fr}
+.anh,.tt{grid-area:1/1}
+.tt{position:relative;justify-self:start;align-self:end;bottom:6px}
+.chu{display:flex;flex-direction:column;text-align:center;padding:9px 5px;gap:5px}
+.chu strong{font-size:clamp(15px,4vw,19px)}
+.chu svg{width:25px;height:25px;padding:5px}
+.chu small{margin-bottom:4px;text-wrap:balance}
+.chu .nut{margin-top:auto;width:91%;min-height:34px}
+#lich-thi{font-size:19px;padding:12px}
+.lich{padding:6px}
+.lt summary{gap:7px;padding:11px 5px}
+.lt time{width:88px;font-size:12px}
+.lt summary b{font-size:15px}
+.lt .con,.ghi{font-size:12px}
+.lt:not(:last-child):after{left:12px}
+.lt .trong{padding:8px 8px 16px 26px;font-size:14px}
+.lt .nut{padding:0 6px;font-size:13px}
+summary{font-size:15px;gap:9px;padding:11px}
+.ban,.trong{font-size:15px}
+footer .hang{flex-direction:column}
+.noi{width:48px;height:48px;min-height:48px;right:8px;bottom:9px}
+}
+/* Kiểu chung của details (cắt tràn, chuyển động) làm bảng menu bị che mất */
+#menu{overflow:visible;animation:none}
