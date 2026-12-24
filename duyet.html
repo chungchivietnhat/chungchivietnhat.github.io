@@ -31,7 +31,7 @@ const $=i=>document.getElementById(i);
 const bao=(t,loi)=>{$('bao').textContent=t;$('bao').className=loi?'loi':''};
 const tao=(the,chu,con=[])=>{const e=document.createElement(the);if(chu)e.textContent=chu;e.append(...con);return e};
 let K,ds=[];
-const CHU={mo:'Đang mở',cho:'Đang chờ duyệt',khoa:'Đang khoá',chua:'Chưa xin'};
+const CHU={mo:'Đang mở',cho:'Đang chờ duyệt',khoa:'Đang khoá',chua:'Chưa đăng ký'};
 // Người đăng ký thẳng trong app thi công thì chưa có "xin": coi như đang xin app đó
 const tt=(d,id)=>{const t=K.trangThai(d,id);return id==='seko2'&&t==='chua'&&!d.xin?'cho':t};
 async function doi(d,id,mo,nut){
