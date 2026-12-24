@@ -102,11 +102,11 @@ button.nut:disabled{opacity:.55;cursor:default}
 <main>
 <section class="khoi k-app"><div class="w">
 <h2 id="app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Ứng dụng học tập</h2><p class="intro">Bộ ứng dụng hỗ trợ học và ôn thi chứng chỉ xây dựng tại Nhật Bản.</p>
-<!-- Thêm app: chép một <li>. App chưa mở dùng data-cho thay cho data-app và nút class="nut cho". -->
+<!-- Thêm app: chép một <li>. App chưa mở dùng data-cho thay cho data-app và nút class="nut cho"; thêm data-chu (thư mục), data-luu (tên chỗ nhớ chìa khoá) thì riêng chủ trang vào được. -->
 <ul class="apps">
 <li><a class="the" href="sekokan/" data-app="seko2"><span class="anh"><img src="img/jp1.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#12a150">Mở chủ đề 1</span><span class="chu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17v-3a9 9 0 0118 0v3M2 17h20v3H2zM10 10V4h4v6"/></svg><strong lang="ja">2級建築施工管理</strong><small>Quản lý thi công xây dựng cấp 2</small><span class="nut xanh">Vào học</span></span></a></li>
 <li><a class="the" href="hoc-bim/" data-app="bim2"><span class="anh"><img src="img/jp2.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#12a150">Mở chương 1</span><span class="chu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg><strong lang="ja">BIM 2級</strong><small>Lý thuyết BIM cấp 2</small><span class="nut xanh">Vào học</span></span></a></li>
-<li><a class="the" href="#app" role="button" data-cho><span class="anh"><img src="img/jp3.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#94a3b8">Dự kiến ra mắt</span><span class="chu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7"/></svg><strong lang="ja">2級建築士</strong><small>Kiến trúc sư cấp 2</small><span class="nut cho">Chưa mở</span></span></a></li>
+<li><a class="the" href="#app" role="button" data-cho data-chu="kien-truc-su/chu/" data-luu="ks2-pass-chu"><span class="anh"><img src="img/jp3.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#94a3b8">Dự kiến ra mắt</span><span class="chu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7"/></svg><strong lang="ja">2級建築士</strong><small>Kiến trúc sư cấp 2</small><span class="nut cho">Chưa mở</span></span></a></li>
 <li><a class="the" href="#app" role="button" data-cho><span class="anh"><img src="img/jp4.jpg" alt="" width="505" height="505"></span><span class="tt" style="--d:#94a3b8">Dự kiến ra mắt</span><span class="chu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V3h14v19zM9 8h1m4 0h1m-6 5h1m4 0h1m-6 5h1m4 0h1"/></svg><strong lang="ja">1級建築施工管理</strong><small>Quản lý thi công xây dựng cấp 1</small><span class="nut cho">Chưa mở</span></span></a></li>
 </ul>
 
@@ -237,6 +237,11 @@ function veThe(){
     const [a,b,c]=chu?['Bản đầy đủ','#12a150','Vào học']:user&&NHAN[K.trangThai(toi,the.dataset.app)]||the.goc,tt=the.querySelector('.tt');
     tt.textContent=a;tt.style.setProperty('--d',b);the.querySelector('.nut').textContent=c;
   }
+  for(const the of document.querySelectorAll('[data-chu]')){
+    const tt=the.querySelector('.tt'),nut=the.querySelector('.nut');
+    tt.textContent=chu?'Chỉ mình bạn thấy':'Dự kiến ra mắt';tt.style.setProperty('--d',chu?'#12a150':'#94a3b8');
+    nut.textContent=chu?'Vào học':'Chưa mở';nut.className=chu?'nut xanh':'nut cho';
+  }
 }
 function moHop(the){
   const id=the.dataset.app,ds=[];dangXem=the;
@@ -258,12 +263,14 @@ function moHop(the){
   if(!hop.open)hop.showModal();
 }
 // ---- App chưa mở: mời vào nhóm ----
-for(const the of document.querySelectorAll('[data-cho]'))the.onclick=e=>{
-  e.preventDefault();
+for(const the of document.querySelectorAll('[data-cho]'))the.onclick=async e=>{
+  e.preventDefault();let sai='';
+  if(chu&&the.dataset.chu)try{localStorage.setItem(the.dataset.luu,(await K.F.getDoc(K.F.doc(K.db,'khoa','chu'))).data().pass);location.href=the.dataset.chu;return}
+  catch(x){sai=K.loi(x)}
   $('hopAnh').src=the.querySelector('img').src;
   $('hopTen').textContent=the.querySelector('strong').textContent;
   $('hopMo').textContent=the.querySelector('small').textContent;
-  $('hopBao').textContent='';
+  $('hopBao').textContent=sai;
   const goc=document.querySelector('footer [data-l=nhom]'),nhom=goc.cloneNode();
   nhom.className='nut xanh';nhom.textContent='Vào nhóm để nhận tin';nhom.onclick=goc.onclick;
   $('hopTrong').replaceChildren(tao('p','','App này đang hoàn thiện, chưa vào học được. Vào nhóm để biết ngay khi app mở.'),nhom);
@@ -317,7 +324,7 @@ $('f').onsubmit=ev=>{ev.preventDefault();if(!sanSang)return;const e=email();
 $('quen').onclick=()=>{if(!sanSang)return;const e=email();if(!e)return;
   if(!$('u').value.includes('@'))return noi('Tên tự đặt không lấy lại được mật khẩu. Hãy nhắn mình.');
   lam(()=>K.A.sendPasswordResetEmail(K.auth,e),'Nếu email đã đăng ký, bạn sẽ nhận được thư đặt lại mật khẩu.')};
-$('ra').onclick=()=>lam(async()=>{await K.A.signOut(K.auth);for(const a of Object.values(K.APP))if(a.luu)for(const d of ['','-chu'])localStorage.removeItem(a.luu+d);localStorage.removeItem('sk2-khoa-chu');tk.close()});
+$('ra').onclick=()=>lam(async()=>{await K.A.signOut(K.auth);for(const x of document.querySelectorAll('[data-chu]'))localStorage.removeItem(x.dataset.luu);for(const a of Object.values(K.APP))if(a.luu)for(const d of ['','-chu'])localStorage.removeItem(a.luu+d);localStorage.removeItem('sk2-khoa-chu');tk.close()});
 
 try{K=await import('./tai-khoan.js')}
 catch(e){noi('Chưa tải được phần đăng nhập. Hãy kiểm tra mạng rồi tải lại trang.')}
