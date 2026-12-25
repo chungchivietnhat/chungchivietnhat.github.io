@@ -2,11 +2,69 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Học 2級建築士</title>
 <style>body{background:#eff6ff;color:#081d42;font:17px/1.6 system-ui,sans-serif;max-width:360px;margin:20vh auto;padding:0 20px;text-align:center}a{color:#075bc8;font-weight:700}</style></head>
 <body><h1 style="font-size:22px">Học 2級建築士</h1><p id="m" role="status">App này chưa mở.</p><p><a href="/">Về trang chủ</a></p>
+<script>// Đồng bộ kết quả học theo tài khoản (Firestore tienDoKts2/{uid}). build-chu.js chèn file này vào trang vào.
+// Máy nhớ thêm: ks2-goc = bản đã khớp với mạng lần cuối, ks2-uid = chủ của kết quả đang có trên máy.
+{
+const KEY='ks2-v1',GOC='ks2-goc',UID='ks2-uid';
+const lay=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const khac=(a={},b={})=>Object.fromEntries(Object.entries(a).filter(([k,v])=>b[k]!==v));
+// S: trên máy, goc: lần khớp cuối (null nếu chưa từng), c: trên mạng.
+// Câu vừa làm trên máy này mà chưa gửi thì giữ; còn lại theo mạng. Bài dở lấy bên mới hơn.
+const gop=(S,goc,c)=>({...S,
+  res:goc?{...c.res,...khac(S.res,goc.res)}:{...S.res,...c.res},
+  cur:c.cur===undefined||(S.t||0)>(c.t||0)?S.cur||{}:JSON.parse(c.cur),
+  t:Math.max(S.t||0,c.t||0)});
+const cho=(p,ms)=>Promise.race([p,new Promise((_,x)=>setTimeout(x,ms,new Error('chậm')))]);
+
+// Gọi trước khi mở app. Không có mạng hoặc chưa đăng nhập thì app vẫn mở, kết quả nằm lại trên máy.
+async function noi(){
+  const K=await cho(import('/tai-khoan.js'),6000);
+  await cho(K.auth.authStateReady(),5000);
+  const uid=K.auth.currentUser?.uid;if(!uid)return;
+  const cu=localStorage.getItem(UID);
+  if(cu&&cu!==uid)for(const k of [KEY,GOC]){ // đổi tài khoản trên cùng máy: cất của người trước, lấy lại của người này
+    const a=localStorage.getItem(k),b=localStorage.getItem(k+':'+uid);
+    if(a)localStorage.setItem(k+':'+cu,a);
+    b?localStorage.setItem(k,b):localStorage.removeItem(k);
+  }
+  localStorage.setItem(UID,uid);
+  const ref=K.F.doc(K.db,'tienDoKts2',uid);
+  try{
+    const c=(await cho(K.F.getDoc(ref),6000)).data()||{};
+    localStorage.setItem(KEY,JSON.stringify(gop(lay(KEY)||{},lay(GOC),c)));
+    localStorage.setItem(GOC,JSON.stringify({res:c.res||{},t:c.t||0}));
+  }catch(e){if(!lay(GOC))return} // chưa từng khớp thì chưa gửi, kẻo đè kết quả trên mạng
+  let hang=Promise.resolve(),hen;
+  const gui=()=>hang=hang.then(async()=>{
+    clearTimeout(hen);
+    const S=lay(KEY),g=lay(GOC);
+    if(!S||!g||localStorage.getItem(UID)!==uid)return;
+    const res=khac(S.res,g.res),co=Object.keys(res).length;
+    if(!co&&(S.t||0)===(g.t||0))return;
+    await K.F.setDoc(ref,{cur:JSON.stringify(S.cur||{}),t:S.t||0,...(co&&{res})},{merge:true}); // chỉ gửi câu đã đổi
+    localStorage.setItem(GOC,JSON.stringify({res:{...g.res,...res},t:S.t||0}));
+  }).catch(()=>{});
+  window.dongBo=()=>{clearTimeout(hen);hen=setTimeout(gui,2000)};
+  return()=>{ // gắn sau document.open, nếu không sẽ bị gỡ mất
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)gui()});
+    addEventListener('online',gui);
+    document.addEventListener('click',e=>{ // về trang chủ: gửi nốt rồi mới đi
+      if(!e.target.closest('a[href="/"]')||e.ctrlKey||e.metaKey)return;
+      e.preventDefault();cho(gui(),2000).catch(()=>{}).then(()=>{location.href='/'});
+    });
+    gui();
+  };
+}
+if(typeof window==='object')window.noiDongBo=()=>noi().catch(()=>{});
+else module.exports={gop,khac};
+}
+</script>
 <script>
 (async()=>{
 let pass;try{pass=localStorage.getItem('ks2-pass-chu')}catch(e){}
 if(!pass)return;
 const m=document.getElementById('m');m.textContent='Đang mở…';
+const db=noiDongBo(); // lấy kết quả trên mạng về trong lúc giải mã
 const get=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw new Error('net');return new Uint8Array(await r.arrayBuffer())};
 try{
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
@@ -14,7 +72,9 @@ try{
   const dec=d=>crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},key,d.subarray(12));
   const page=new TextDecoder().decode(await dec(await get('app.bin'))),seen={};
   window.openImg=f=>seen[f]||(seen[f]=get('i/'+f+'.bin').then(dec).then(b=>URL.createObjectURL(new Blob([b],{type:f.endsWith('.svg')?'image/svg+xml':'image/jpeg'}))));
+  const gan=await db;
   document.open();document.write(page);document.close();
+  gan?.();
 }catch(e){m.textContent=e.name==='OperationError'?'Chìa khoá đã đổi. Hãy vào lại từ trang chủ.':'Không tải được, kiểm tra mạng rồi thử lại.'}
 })();
 </script></body></html>
