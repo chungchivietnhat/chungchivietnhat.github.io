@@ -185,7 +185,8 @@ button.nut:disabled{opacity:.55;cursor:default}
 {
 // Dán link vào giữa hai dấu nháy. Để trống thì nút báo "chưa có link".
 const LINK={
-  nhan:'https://m.me/ChungChiXayDungVietNhat',          // chat riêng: https://m.me/... hoặc https://zalo.me/... hoặc https://line.me/... Để trống thì nút nhắn dẫn vào nhóm
+  // Máy tính: m.me bắt đăng nhập messenger.com lại, nên mở khung chat ngay trong facebook.com. Điện thoại: m.me mở app Messenger.
+  nhan:/Android|iPhone|iPad/i.test(navigator.userAgent)?'https://m.me/ChungChiXayDungVietNhat':'https://www.facebook.com/messages/t/1655184277677417',
   nhom:'https://www.facebook.com/groups/1516770857059404', // nhóm học
   videoHoc:'',      // video cách vào học
   videoManHinh:''   // video đưa app ra màn hình chính
